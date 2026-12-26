@@ -1,12 +1,5 @@
 import { useEffect, useState } from 'react';
-import {
-  Download,
-  Lock,
-  Smartphone,
-  Sparkles,
-  Trash2,
-  Upload,
-} from 'lucide-react';
+import { Download, Trash2, Upload } from 'lucide-react';
 import { createPinCredentials, verifyPin } from '../crypto/backupCrypto';
 import {
   createEncryptedBackup,
@@ -92,7 +85,7 @@ export function SettingsPage({
       setExportPassword('');
       setExportPasswordConfirm('');
       onNotify(
-        `Backup criptografado gerado (${counts.households} casas, ${counts.residents} moradores).`,
+        `Backup criptografado gerado (${counts.households} domicílios, ${counts.residents} moradores).`,
       );
     } catch (err) {
       onNotify(
@@ -128,7 +121,7 @@ export function SettingsPage({
       setRestoreFile(null);
       setRestorePassword('');
       onNotify(
-        `Backup restaurado: ${counts.households} casas e ${counts.residents} moradores recuperados.`,
+        `Backup restaurado: ${counts.households} domicílios e ${counts.residents} moradores recuperados.`,
       );
     } catch (err) {
       onNotify(
@@ -177,68 +170,58 @@ export function SettingsPage({
   };
 
   return (
-    <div className="space-y-5">
+    <div className="divide-y divide-[#DCE2E6]">
+      <div className="pb-4">
+        <h2 className="text-base font-semibold text-[#0F172A]">Ajustes</h2>
+      </div>
+
       {/* Instalação PWA */}
-      <section className="rounded-xl border border-slate-300 bg-white p-4">
-        <div className="flex items-start gap-3">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E6F3F5] text-[#0B5C6B]">
-            <Smartphone className="h-5 w-5" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <h2 className="text-base font-bold text-slate-900">
-              Usar como aplicativo offline no celular
-            </h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600">
-              <strong>No Android (Chrome):</strong> toque no menu ⋮ e escolha{' '}
-              <em>Instalar aplicativo</em>.<br />
-              <strong>No iPhone (Safari):</strong> toque em <em>Compartilhar</em>{' '}
-              e depois em <em>Adicionar à Tela de Início</em>.
-            </p>
-            {installPrompt && (
-              <button
-                type="button"
-                onClick={onTriggerInstall}
-                className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-xl bg-[#0B5C6B] px-4 text-sm font-bold text-white hover:bg-[#084753]"
-              >
-                Instalar aplicativo agora
-              </button>
-            )}
-          </div>
-        </div>
+      <section className="py-5">
+        <h3 className="text-sm font-semibold text-[#0F172A]">
+          Instalar no celular (offline)
+        </h3>
+        <p className="mt-1 text-xs leading-relaxed text-[#475569]">
+          Android (Chrome): menu ⋮ e <em>Instalar aplicativo</em>. iPhone (Safari):{' '}
+          <em>Compartilhar</em> e <em>Adicionar à Tela de Início</em>.
+        </p>
+        {installPrompt && (
+          <button
+            type="button"
+            onClick={onTriggerInstall}
+            className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-lg bg-[#0B5C6B] px-4 text-sm font-semibold text-white hover:bg-[#084753]"
+          >
+            Instalar aplicativo agora
+          </button>
+        )}
       </section>
 
       {/* Backup Criptografado LGPD */}
-      <section className="space-y-4 rounded-xl border border-slate-300 bg-white p-4">
+      <section className="space-y-4 py-5">
         <div>
-          <h2 className="text-base font-bold text-slate-900">
+          <h3 className="text-sm font-semibold text-[#0F172A]">
             Backup criptografado (LGPD)
-          </h2>
-          <p className="mt-0.5 text-xs text-slate-600">
-            Gere um arquivo protegido com senha (AES-256) para guardar no seu Google Drive ou enviar para si mesma no WhatsApp.
+          </h3>
+          <p className="mt-1 text-xs text-[#475569]">
+            Arquivo protegido com senha (AES-256) para guardar no Google Drive ou enviar para si mesma no WhatsApp.
           </p>
-          <p className="mt-1.5 text-xs font-semibold text-slate-700">
+          <p className="mt-1 text-xs font-medium text-[#0F172A]">
             Último backup:{' '}
             {profile?.lastBackupAt
               ? formatShortDatePtBr(profile.lastBackupAt)
-              : 'Ainda não realizado'}
+              : 'ainda não realizado'}
           </p>
         </div>
 
-        <form
-          onSubmit={handleExportBackup}
-          className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5"
-        >
-          <h3 className="text-sm font-bold text-slate-900">
-            Exportar backup agora
-          </h3>
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <form onSubmit={handleExportBackup} className="space-y-2.5">
+          <p className="text-xs font-semibold text-[#475569]">Exportar backup</p>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             <input
               type="password"
               value={exportPassword}
               onChange={(e) => setExportPassword(e.target.value)}
               placeholder="Criar senha (mín. 4 dígitos)"
               aria-label="Senha para criptografar o backup"
-              className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900"
+              className="h-11 rounded-lg border border-[#DCE2E6] bg-white px-3 text-sm text-[#0F172A]"
             />
             <input
               type="password"
@@ -246,13 +229,13 @@ export function SettingsPage({
               onChange={(e) => setExportPasswordConfirm(e.target.value)}
               placeholder="Repetir senha"
               aria-label="Confirmar senha do backup"
-              className="h-11 rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900"
+              className="h-11 rounded-lg border border-[#DCE2E6] bg-white px-3 text-sm text-[#0F172A]"
             />
           </div>
           <button
             type="submit"
             disabled={exporting}
-            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-[#0B5C6B] px-4 text-sm font-bold text-white hover:bg-[#084753] disabled:opacity-50"
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-[#0B5C6B] px-4 text-sm font-semibold text-white hover:bg-[#084753] disabled:opacity-50"
           >
             <Download className="h-4 w-4" />
             <span>
@@ -261,19 +244,16 @@ export function SettingsPage({
           </button>
         </form>
 
-        <form
-          onSubmit={handleRestoreBackup}
-          className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50 p-3.5"
-        >
-          <h3 className="text-sm font-bold text-slate-900">
-            Restaurar backup de um arquivo
-          </h3>
+        <form onSubmit={handleRestoreBackup} className="space-y-2.5 pt-2">
+          <p className="text-xs font-semibold text-[#475569]">
+            Restaurar de arquivo
+          </p>
           <input
             type="file"
             accept=".json,application/json"
             onChange={(e) => setRestoreFile(e.target.files?.[0] ?? null)}
             aria-label="Selecionar arquivo de backup"
-            className="block w-full text-xs text-slate-700 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-200 file:px-3 file:py-2 file:text-xs file:font-bold file:text-slate-800"
+            className="block w-full text-xs text-[#475569] file:mr-3 file:rounded-lg file:border file:border-[#DCE2E6] file:bg-[#F4F5F4] file:px-3 file:py-2 file:text-xs font-medium file:font-semibold file:text-[#0F172A]"
           />
           <input
             type="password"
@@ -281,12 +261,12 @@ export function SettingsPage({
             onChange={(e) => setRestorePassword(e.target.value)}
             placeholder="Senha do arquivo de backup"
             aria-label="Senha para descriptografar o backup"
-            className="h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900"
+            className="h-11 w-full rounded-lg border border-[#DCE2E6] bg-white px-3 text-sm text-[#0F172A]"
           />
           <button
             type="submit"
             disabled={restoring}
-            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-100 disabled:opacity-50"
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#DCE2E6] bg-white px-4 text-sm font-semibold text-[#0F172A] hover:bg-[#F4F5F4] disabled:opacity-50"
           >
             <Upload className="h-4 w-4" />
             <span>{restoring ? 'Restaurando...' : 'Restaurar dados'}</span>
@@ -295,17 +275,14 @@ export function SettingsPage({
       </section>
 
       {/* Bloqueio por PIN */}
-      <section className="space-y-3 rounded-xl border border-slate-300 bg-white p-4">
-        <div className="flex items-start gap-2.5">
-          <Lock className="mt-0.5 h-5 w-5 shrink-0 text-[#0B5C6B]" />
-          <div>
-            <h2 className="text-base font-bold text-slate-900">
-              Bloqueio por PIN no aplicativo
-            </h2>
-            <p className="mt-0.5 text-xs text-slate-600">
-              Opcional: pede um código numérico de 4 a 6 dígitos ao abrir o app.
-            </p>
-          </div>
+      <section className="space-y-3 py-5">
+        <div>
+          <h3 className="text-sm font-semibold text-[#0F172A]">
+            Bloqueio por PIN
+          </h3>
+          <p className="mt-0.5 text-xs text-[#475569]">
+            Pede um código de 4 a 6 números ao abrir o aplicativo.
+          </p>
         </div>
 
         {!profile?.pinEnabled ? (
@@ -318,18 +295,18 @@ export function SettingsPage({
               onChange={(e) => setNewPin(e.target.value.replace(/\D/g, ''))}
               placeholder="Novo PIN (4 a 6 números)"
               aria-label="Definir novo PIN"
-              className="tabular-nums h-11 flex-1 rounded-xl border border-slate-300 px-3 text-sm text-slate-900"
+              className="tabular-nums h-11 flex-1 rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A]"
             />
             <button
               type="submit"
-              className="min-h-[44px] rounded-xl bg-[#0B5C6B] px-4 text-sm font-bold text-white hover:bg-[#084753]"
+              className="min-h-[44px] rounded-lg bg-[#0B5C6B] px-4 text-sm font-semibold text-white hover:bg-[#084753]"
             >
               Ativar PIN
             </button>
           </form>
         ) : (
           <form onSubmit={handleDisablePin} className="space-y-2">
-            <p className="text-xs font-semibold text-emerald-800">
+            <p className="text-xs font-medium text-[#15803D]">
               PIN ativo neste aparelho.
             </p>
             <div className="flex gap-2">
@@ -343,11 +320,11 @@ export function SettingsPage({
                 }
                 placeholder="Digite o PIN atual"
                 aria-label="PIN atual para desativar"
-                className="tabular-nums h-11 flex-1 rounded-xl border border-slate-300 px-3 text-sm text-slate-900"
+                className="tabular-nums h-11 flex-1 rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A]"
               />
               <button
                 type="submit"
-                className="min-h-[44px] rounded-xl border border-red-300 bg-red-50 px-4 text-sm font-bold text-red-800 hover:bg-red-100"
+                className="min-h-[44px] rounded-lg border border-[#FECACA] bg-white px-4 text-sm font-semibold text-[#B91C1C] hover:bg-[#FEF2F2]"
               >
                 Desativar
               </button>
@@ -357,15 +334,15 @@ export function SettingsPage({
       </section>
 
       {/* Identificação da Unidade / Microárea */}
-      <section className="rounded-xl border border-slate-300 bg-white p-4">
-        <h2 className="text-base font-bold text-slate-900">
-          Identificação da Unidade e Microárea
-        </h2>
+      <section className="py-5">
+        <h3 className="text-sm font-semibold text-[#0F172A]">
+          Identificação da unidade e microárea
+        </h3>
         <form onSubmit={handleSaveProfile} className="mt-3 space-y-3">
           <div>
             <label
               htmlFor="set-unit"
-              className="block text-xs font-semibold text-slate-700"
+              className="block text-xs font-medium text-[#475569]"
             >
               Clínica da Família / CMS
             </label>
@@ -375,7 +352,7 @@ export function SettingsPage({
               value={unitName}
               onChange={(e) => setUnitName(e.target.value)}
               placeholder="Ex.: CF Zilda Arns"
-              className="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-sm text-slate-900"
+              className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A]"
             />
           </div>
 
@@ -383,7 +360,7 @@ export function SettingsPage({
             <div>
               <label
                 htmlFor="set-team"
-                className="block text-xs font-semibold text-slate-700"
+                className="block text-xs font-medium text-[#475569]"
               >
                 Equipe eSF
               </label>
@@ -393,14 +370,14 @@ export function SettingsPage({
                 value={teamName}
                 onChange={(e) => setTeamName(e.target.value)}
                 placeholder="Equipe Sol"
-                className="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-sm text-slate-900"
+                className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="set-ma"
-                className="block text-xs font-semibold text-slate-700"
+                className="block text-xs font-medium text-[#475569]"
               >
                 Microárea
               </label>
@@ -410,7 +387,7 @@ export function SettingsPage({
                 value={microarea}
                 onChange={(e) => setMicroarea(e.target.value)}
                 placeholder="MA 04"
-                className="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-sm text-slate-900"
+                className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A]"
               />
             </div>
           </div>
@@ -418,7 +395,7 @@ export function SettingsPage({
           <div>
             <label
               htmlFor="set-agent"
-              className="block text-xs font-semibold text-slate-700"
+              className="block text-xs font-medium text-[#475569]"
             >
               Nome da Agente
             </label>
@@ -428,13 +405,13 @@ export function SettingsPage({
               value={agentName}
               onChange={(e) => setAgentName(e.target.value)}
               placeholder="Seu nome"
-              className="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-sm text-slate-900"
+              className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A]"
             />
           </div>
 
           <button
             type="submit"
-            className="min-h-[44px] w-full rounded-xl border border-slate-300 bg-slate-50 px-4 text-sm font-bold text-slate-900 hover:bg-slate-100"
+            className="min-h-[44px] w-full rounded-lg border border-[#DCE2E6] bg-white px-4 text-sm font-semibold text-[#0F172A] hover:bg-[#F4F5F4]"
           >
             Salvar identificação
           </button>
@@ -442,14 +419,14 @@ export function SettingsPage({
       </section>
 
       {/* Dados de exemplo */}
-      <section className="rounded-xl border border-slate-300 bg-white p-4">
-        <h2 className="text-base font-bold text-slate-900">
+      <section className="py-5">
+        <h3 className="text-sm font-semibold text-[#0F172A]">
           Microárea de demonstração
-        </h2>
-        <p className="mt-0.5 text-xs text-slate-600">
-          Carregue ou limpe as famílias fictícias sem afetar seus cadastros reais.
+        </h3>
+        <p className="mt-0.5 text-xs text-[#475569]">
+          Carregue ou remova domicílios fictícios sem afetar seus cadastros reais.
         </p>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <div className="mt-3">
           {!profile?.isDemoLoaded ? (
             <button
               type="button"
@@ -457,10 +434,9 @@ export function SettingsPage({
                 await loadDemoMicroarea();
                 onNotify('Microárea de exemplo carregada.');
               }}
-              className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 text-sm font-bold text-slate-800 hover:bg-slate-50"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-lg border border-[#DCE2E6] bg-white px-4 text-sm font-semibold text-[#0F172A] hover:bg-[#F4F5F4]"
             >
-              <Sparkles className="h-4 w-4 text-amber-600" />
-              <span>Carregar dados de exemplo</span>
+              Carregar dados de exemplo
             </button>
           ) : (
             <button
@@ -469,7 +445,7 @@ export function SettingsPage({
                 await clearDemoMicroarea();
                 onNotify('Dados de exemplo removidos.');
               }}
-              className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl border border-amber-400 bg-amber-50 px-4 text-sm font-bold text-amber-950 hover:bg-amber-100"
+              className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#DCE2E6] bg-[#F4F5F4] px-4 text-sm font-semibold text-[#0F172A] hover:bg-[#E2E8F0]"
             >
               <Trash2 className="h-4 w-4" />
               <span>Remover dados de exemplo</span>

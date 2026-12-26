@@ -78,6 +78,21 @@ export function HouseholdDetailPage({
 
   const openTasks = householdTasks.filter((t) => t.status === 'pendente');
 
+  const urgencyStyles = {
+    overdue: {
+      dot: 'bg-[#B91C1C]',
+      text: 'text-[#B91C1C]',
+    },
+    due_soon: {
+      dot: 'bg-[#B45309]',
+      text: 'text-[#B45309]',
+    },
+    ok: {
+      dot: 'bg-[#15803D]',
+      text: 'text-[#15803D]',
+    },
+  }[summary.urgency];
+
   const handleDeleteHousehold = async () => {
     await deleteHouseholdCascade(household.id);
     onBack();
@@ -95,12 +110,12 @@ export function HouseholdDetailPage({
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-6">
       <div className="flex items-center justify-between">
         <button
           type="button"
           onClick={onBack}
-          className="flex min-h-[44px] items-center gap-1.5 rounded-xl px-2 text-sm font-bold text-[#0B5C6B] hover:bg-white"
+          className="-ml-2 flex min-h-[44px] items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-[#0B5C6B] hover:bg-[#F4F5F4]"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>Voltar</span>
@@ -109,54 +124,52 @@ export function HouseholdDetailPage({
         <button
           type="button"
           onClick={onEditHousehold}
-          className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 text-xs font-bold text-slate-800 hover:bg-slate-50"
+          className="flex min-h-[44px] items-center gap-1.5 rounded-lg border border-[#DCE2E6] bg-white px-3 text-xs font-semibold text-[#0F172A] hover:bg-[#F4F5F4]"
         >
           <Edit3 className="h-3.5 w-3.5" />
-          <span>Editar casa</span>
+          <span>Editar domicílio</span>
         </button>
       </div>
 
-      {/* Ficha principal do domicílio */}
-      <section className="rounded-xl border border-slate-300 bg-white p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
+      {/* Cabeçalho do domicílio */}
+      <section className="border-b border-[#DCE2E6] pb-5">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
           <span
-            className={`rounded-md border px-2.5 py-0.5 text-xs font-bold ${
-              summary.urgency === 'overdue'
-                ? 'border-red-300 bg-red-50 text-red-900'
-                : summary.urgency === 'due_soon'
-                  ? 'border-amber-300 bg-amber-50 text-amber-900'
-                  : 'border-emerald-300 bg-emerald-50 text-emerald-900'
-            }`}
+            className={`inline-flex items-center gap-1.5 font-semibold ${urgencyStyles.text}`}
           >
-            {formatVisitStatusHeadline(summary)}
+            <span
+              aria-hidden="true"
+              className={`h-2 w-2 shrink-0 rounded-full ${urgencyStyles.dot}`}
+            />
+            <span>{formatVisitStatusHeadline(summary)}</span>
           </span>
-          <span className="tabular-nums text-xs font-semibold text-slate-600">
-            Meta: a cada {effectiveIntervalDays} dias
+          <span className="tabular-nums text-[#475569]">
+            Meta a cada {effectiveIntervalDays} dias
           </span>
         </div>
 
-        <h2 className="mt-2 text-xl font-extrabold text-slate-900">
+        <h2 className="mt-2 text-xl font-bold tracking-tight text-[#0F172A]">
           {household.familyName}
         </h2>
-        <p className="text-base font-semibold text-slate-700">
+        <p className="mt-0.5 text-base text-[#475569]">
           {household.sector}, {household.addressNumber}
         </p>
 
         {household.referencePoint && (
-          <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-600">
-            <MapPin className="h-4 w-4 shrink-0 text-slate-500" />
+          <p className="mt-1.5 flex items-center gap-1.5 text-sm text-[#475569]">
+            <MapPin className="h-4 w-4 shrink-0 text-[#64748B]" />
             <span>{household.referencePoint}</span>
           </p>
         )}
 
         {primaryPhone && (
-          <p className="tabular-nums mt-1 text-sm font-medium text-slate-700">
+          <p className="tabular-nums mt-1 text-sm text-[#475569]">
             Contato: {formatPhonePtBr(primaryPhone)}
           </p>
         )}
 
         {household.notes && (
-          <p className="mt-2 rounded-lg border border-slate-200 bg-slate-50 p-2.5 text-sm text-slate-700">
+          <p className="mt-3 rounded-lg bg-[#F4F5F4] p-3 text-sm text-[#0F172A]">
             {household.notes}
           </p>
         )}
@@ -165,7 +178,7 @@ export function HouseholdDetailPage({
           <button
             type="button"
             onClick={() => onQuickVisit(summary)}
-            className="flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#0B5C6B] px-4 text-sm font-bold text-white hover:bg-[#084753]"
+            className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-lg bg-[#0B5C6B] px-4 text-sm font-semibold text-white hover:bg-[#084753]"
           >
             <CalendarCheck className="h-4 w-4" />
             <span>Registrar visita</span>
@@ -176,9 +189,9 @@ export function HouseholdDetailPage({
               href={waUrl}
               target="_blank"
               rel="noreferrer"
-              className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-emerald-400 bg-emerald-50 px-3.5 text-sm font-bold text-emerald-900 hover:bg-emerald-100"
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#DCE2E6] bg-white px-3.5 text-sm font-semibold text-[#0F172A] hover:bg-[#F4F5F4]"
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle className="h-4 w-4 text-[#15803D]" />
               <span>WhatsApp</span>
             </a>
           )}
@@ -186,9 +199,9 @@ export function HouseholdDetailPage({
           {telUrl && (
             <a
               href={telUrl}
-              className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3.5 text-sm font-bold text-slate-800 hover:bg-slate-50"
+              className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg border border-[#DCE2E6] bg-white px-3.5 text-sm font-semibold text-[#0F172A] hover:bg-[#F4F5F4]"
             >
-              <Phone className="h-4 w-4" />
+              <Phone className="h-4 w-4 text-[#475569]" />
               <span>Ligar</span>
             </a>
           )}
@@ -196,9 +209,9 @@ export function HouseholdDetailPage({
       </section>
 
       {/* Moradores e Linhas de Cuidado */}
-      <section className="space-y-2.5">
-        <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-slate-900">
+      <section>
+        <div className="flex items-center justify-between pb-2">
+          <h3 className="text-sm font-semibold text-[#0F172A]">
             Moradores ({residents.length})
           </h3>
           <button
@@ -207,7 +220,7 @@ export function HouseholdDetailPage({
               setEditingResident(undefined);
               setResidentFormOpen(true);
             }}
-            className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 text-xs font-bold text-[#0B5C6B] hover:bg-slate-50"
+            className="flex min-h-[36px] items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-[#0B5C6B] hover:bg-[#F4F5F4]"
           >
             <UserPlus className="h-4 w-4" />
             <span>Adicionar morador</span>
@@ -215,40 +228,37 @@ export function HouseholdDetailPage({
         </div>
 
         {residents.length === 0 ? (
-          <div className="rounded-xl border border-slate-300 bg-white p-4 text-sm text-slate-600">
-            Nenhum morador cadastrado ainda. Adicione os integrantes da família para acompanhar gestantes, crianças, hipertensos ou diabéticos.
+          <div className="border-y border-[#DCE2E6] py-4 text-sm text-[#475569]">
+            Nenhum morador cadastrado ainda. Adicione os moradores para acompanhar as linhas de cuidado.
           </div>
         ) : (
-          <div className="space-y-2.5">
+          <div className="divide-y divide-[#DCE2E6] border-y border-[#DCE2E6]">
             {residents.map((resident) => {
               const age = calculateAgeLabel(resident.birthDate);
+              const metaParts = [
+                age,
+                resident.birthDate
+                  ? `Nasc. ${formatShortDatePtBr(resident.birthDate)}`
+                  : null,
+                resident.phone ? formatPhonePtBr(resident.phone) : null,
+              ].filter(Boolean);
+
               return (
-                <div
-                  key={resident.id}
-                  className="rounded-xl border border-slate-300 bg-white p-3.5"
-                >
+                <div key={resident.id} className="py-3.5">
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h4 className="text-base font-bold text-slate-900">
+                    <div className="min-w-0">
+                      <h4 className="text-[15px] font-semibold text-[#0F172A]">
                         {resident.name}
                         {resident.nickname ? ` (${resident.nickname})` : ''}
                       </h4>
-                      <p className="text-xs font-medium text-slate-600">
-                        {[
-                          age,
-                          resident.birthDate
-                            ? `Nasc.: ${formatShortDatePtBr(resident.birthDate)}`
-                            : null,
-                          resident.phone
-                            ? formatPhonePtBr(resident.phone)
-                            : null,
-                        ]
-                          .filter(Boolean)
-                          .join(' · ')}
-                      </p>
+                      {metaParts.length > 0 && (
+                        <p className="mt-0.5 text-xs text-[#475569]">
+                          {metaParts.join(', ')}
+                        </p>
+                      )}
                     </div>
 
-                    <div className="flex items-center gap-1">
+                    <div className="flex shrink-0 items-center gap-0.5">
                       <button
                         type="button"
                         onClick={() => {
@@ -256,7 +266,7 @@ export function HouseholdDetailPage({
                           setResidentFormOpen(true);
                         }}
                         aria-label={`Editar ${resident.name}`}
-                        className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100"
+                        className="flex h-10 w-10 items-center justify-center rounded-lg text-[#475569] hover:bg-[#F4F5F4]"
                       >
                         <Edit3 className="h-4 w-4" />
                       </button>
@@ -264,7 +274,7 @@ export function HouseholdDetailPage({
                         type="button"
                         onClick={() => handleDeleteResident(resident)}
                         aria-label={`Remover ${resident.name}`}
-                        className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-700"
+                        className="flex h-10 w-10 items-center justify-center rounded-lg text-[#475569] hover:bg-[#FEF2F2] hover:text-[#B91C1C]"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -279,7 +289,7 @@ export function HouseholdDetailPage({
                         return (
                           <span
                             key={lineId}
-                            className={`rounded-md border px-2 py-0.5 text-xs font-bold ${def.badgeClass}`}
+                            className={`rounded border px-1.5 py-0.5 text-[11px] font-medium ${def.badgeClass}`}
                           >
                             {def.label}
                           </span>
@@ -289,17 +299,19 @@ export function HouseholdDetailPage({
                   )}
 
                   {(resident.vitacareId || resident.cns || resident.cpf) && (
-                    <div className="tabular-nums mt-2 flex flex-wrap gap-x-3 gap-y-1 rounded-lg bg-slate-50 px-2.5 py-1.5 text-xs font-medium text-slate-700">
+                    <div className="tabular-nums mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#475569]">
                       {resident.vitacareId && (
-                        <span>VitaCare: {resident.vitacareId}</span>
+                        <span>VitaCare {resident.vitacareId}</span>
                       )}
-                      {resident.cns && <span>CNS: {resident.cns}</span>}
-                      {resident.cpf && <span>CPF: {resident.cpf}</span>}
+                      {resident.cns && <span>CNS {resident.cns}</span>}
+                      {resident.cpf && <span>CPF {resident.cpf}</span>}
                     </div>
                   )}
 
                   {resident.notes && (
-                    <p className="mt-2 text-sm text-slate-700">{resident.notes}</p>
+                    <p className="mt-2 text-sm text-[#475569]">
+                      {resident.notes}
+                    </p>
                   )}
                 </div>
               );
@@ -309,15 +321,15 @@ export function HouseholdDetailPage({
       </section>
 
       {/* Pendências vinculadas */}
-      <section className="space-y-2.5">
-        <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-slate-900">
-            Pendências da família ({openTasks.length})
+      <section>
+        <div className="flex items-center justify-between pb-2">
+          <h3 className="text-sm font-semibold text-[#0F172A]">
+            Pendências do domicílio ({openTasks.length})
           </h3>
           <button
             type="button"
             onClick={onNewTaskForHousehold}
-            className="flex min-h-[40px] items-center gap-1.5 rounded-xl border border-slate-300 bg-white px-3 text-xs font-bold text-[#0B5C6B] hover:bg-slate-50"
+            className="flex min-h-[36px] items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-[#0B5C6B] hover:bg-[#F4F5F4]"
           >
             <ClipboardPlus className="h-4 w-4" />
             <span>Nova pendência</span>
@@ -325,44 +337,43 @@ export function HouseholdDetailPage({
         </div>
 
         {openTasks.length === 0 ? (
-          <div className="rounded-xl border border-slate-300 bg-white p-3.5 text-sm text-slate-600">
+          <div className="border-y border-[#DCE2E6] py-4 text-sm text-[#475569]">
             Sem pendências abertas para este domicílio.
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className="divide-y divide-[#DCE2E6] border-y border-[#DCE2E6]">
             {openTasks.map((task) => {
               const cat = TASK_CATEGORY_MAP[task.category];
               return (
-                <div
-                  key={task.id}
-                  className="flex items-start gap-2.5 rounded-xl border border-slate-300 bg-white p-3"
-                >
+                <div key={task.id} className="flex items-start gap-3 py-3.5">
                   <button
                     type="button"
                     onClick={() => toggleTaskStatus(task.id)}
                     aria-label={`Concluir ${task.title}`}
-                    className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border-2 border-slate-400 text-slate-600 hover:border-[#15803D] hover:bg-emerald-50 hover:text-[#15803D]"
+                    className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#94A3B8] text-[#475569] hover:border-[#15803D] hover:bg-[#F0FDF4] hover:text-[#15803D]"
                   >
                     <Check className="h-5 w-5" />
                   </button>
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-1.5">
+                    <p className="text-[15px] font-semibold text-[#0F172A]">
+                      {task.title}
+                    </p>
+                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
                       <span
-                        className={`rounded-md border px-2 py-0.5 text-[11px] font-bold ${cat.badgeClass}`}
+                        className={`rounded border px-1.5 py-0.5 text-[11px] font-medium ${cat.badgeClass}`}
                       >
                         {cat.shortLabel}
                       </span>
                       {task.dueDate && (
-                        <span className="tabular-nums text-xs text-slate-600">
-                          Prazo: {formatShortDatePtBr(task.dueDate)}
+                        <span className="tabular-nums text-[#475569]">
+                          Prazo {formatShortDatePtBr(task.dueDate)}
                         </span>
                       )}
                     </div>
-                    <p className="mt-1 text-sm font-bold text-slate-900">
-                      {task.title}
-                    </p>
                     {task.notes && (
-                      <p className="mt-0.5 text-xs text-slate-600">{task.notes}</p>
+                      <p className="mt-1 text-xs text-[#475569]">
+                        {task.notes}
+                      </p>
                     )}
                   </div>
                 </div>
@@ -373,40 +384,42 @@ export function HouseholdDetailPage({
       </section>
 
       {/* Histórico de visitas */}
-      <section className="space-y-2.5">
-        <h3 className="text-base font-bold text-slate-900">
+      <section>
+        <h3 className="pb-2 text-sm font-semibold text-[#0F172A]">
           Histórico de visitas ({sortedVisits.length})
         </h3>
 
         {sortedVisits.length === 0 ? (
-          <div className="rounded-xl border border-slate-300 bg-white p-3.5 text-sm text-slate-600">
+          <div className="border-y border-[#DCE2E6] py-4 text-sm text-[#475569]">
             Nenhuma visita registrada ainda.
           </div>
         ) : (
-          <div className="space-y-2">
+          <div className="divide-y divide-[#DCE2E6] border-y border-[#DCE2E6]">
             {sortedVisits.map((visit) => {
               const st = VISIT_STATUS_LABELS[visit.status];
               return (
                 <div
                   key={visit.id}
-                  className="flex items-start justify-between gap-2 rounded-xl border border-slate-300 bg-white p-3"
+                  className="flex items-start justify-between gap-2 py-3.5"
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="tabular-nums text-sm font-bold text-slate-900">
+                      <span className="tabular-nums text-sm font-semibold text-[#0F172A]">
                         {formatShortDatePtBr(visit.date)}
                       </span>
                       <span
-                        className={`rounded-md border px-2 py-0.5 text-[11px] font-bold ${st.badgeClass}`}
+                        className={`rounded border px-1.5 py-0.5 text-[11px] font-medium ${st.badgeClass}`}
                       >
                         {st.label}
                       </span>
-                      <span className="text-xs font-medium text-slate-600">
+                      <span className="text-xs text-[#475569]">
                         {VISIT_REASON_LABELS[visit.reason]}
                       </span>
                     </div>
                     {visit.notes && (
-                      <p className="mt-1 text-sm text-slate-700">{visit.notes}</p>
+                      <p className="mt-1 text-sm text-[#475569]">
+                        {visit.notes}
+                      </p>
                     )}
                   </div>
 
@@ -418,7 +431,7 @@ export function HouseholdDetailPage({
                       }
                     }}
                     aria-label="Apagar registro de visita"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-700"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-[#475569] hover:bg-[#FEF2F2] hover:text-[#B91C1C]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -430,36 +443,36 @@ export function HouseholdDetailPage({
       </section>
 
       {/* Exclusão segura */}
-      <div className="border-t border-slate-300 pt-4">
+      <div className="pt-2">
         {!confirmDeleteHouse ? (
           <button
             type="button"
             onClick={() => setConfirmDeleteHouse(true)}
-            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-red-300 bg-white px-4 text-sm font-bold text-red-700 hover:bg-red-50"
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-[#FECACA] bg-white px-4 text-sm font-semibold text-[#B91C1C] hover:bg-[#FEF2F2]"
           >
             <Trash2 className="h-4 w-4" />
             <span>Excluir domicílio da microárea</span>
           </button>
         ) : (
-          <div className="rounded-xl border border-red-300 bg-red-50 p-3.5">
-            <p className="text-sm font-bold text-red-950">
+          <div className="rounded-lg border border-[#FECACA] bg-[#FEF2F2] p-4">
+            <p className="text-sm font-semibold text-[#991B1B]">
               Confirmar exclusão de {household.familyName}?
             </p>
-            <p className="mt-1 text-xs text-red-900">
+            <p className="mt-1 text-xs text-[#991B1B]">
               Isso removerá o domicílio, moradores, histórico de visitas e pendências vinculadas.
             </p>
             <div className="mt-3 flex gap-2">
               <button
                 type="button"
                 onClick={handleDeleteHousehold}
-                className="flex h-10 flex-1 items-center justify-center rounded-lg bg-red-700 text-xs font-bold text-white hover:bg-red-800"
+                className="flex h-11 flex-1 items-center justify-center rounded-lg bg-[#B91C1C] text-xs font-semibold text-white hover:bg-[#991B1B]"
               >
-                Sim, excluir tudo
+                Excluir domicílio
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmDeleteHouse(false)}
-                className="flex h-10 flex-1 items-center justify-center rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-800"
+                className="flex h-11 flex-1 items-center justify-center rounded-lg border border-[#DCE2E6] bg-white text-xs font-semibold text-[#0F172A] hover:bg-[#F4F5F4]"
               >
                 Cancelar
               </button>
@@ -472,7 +485,7 @@ export function HouseholdDetailPage({
         open={residentFormOpen}
         onClose={() => setResidentFormOpen(false)}
         householdId={household.id}
-        householdLabel={`${household.familyName} — ${household.sector}, ${household.addressNumber}`}
+        householdLabel={`${household.familyName}, ${household.sector} ${household.addressNumber}`}
         existing={editingResident}
       />
     </div>

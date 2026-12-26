@@ -73,7 +73,7 @@ export function App() {
 
   if (data.isLoading) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-[#F4F6F8] text-sm font-semibold text-slate-700">
+      <div className="flex min-h-dvh items-center justify-center bg-white text-sm font-medium text-[#475569]">
         Abrindo Caderno ACS Rio...
       </div>
     );
@@ -136,10 +136,10 @@ export function App() {
         {toast && (
           <div
             role="status"
-            className={`mb-3.5 rounded-xl border px-3.5 py-2.5 text-sm font-bold ${
+            className={`mb-4 rounded-lg border px-3.5 py-2.5 text-sm font-medium ${
               toast.tone === 'error'
-                ? 'border-red-300 bg-red-50 text-red-950'
-                : 'border-emerald-300 bg-emerald-50 text-emerald-950'
+                ? 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]'
+                : 'border-[#DCE2E6] bg-[#F4F5F4] text-[#0F172A]'
             }`}
           >
             {toast.message}

@@ -85,15 +85,15 @@ export function HouseholdFormSheet({
       open={open}
       onClose={onClose}
       title={existing ? 'Editar domicílio' : 'Novo domicílio'}
-      subtitle="Apenas logradouro e identificação da família são obrigatórios"
+      subtitle="Logradouro e identificação da família são obrigatórios"
     >
       <form onSubmit={handleSubmit} className="space-y-3.5">
         <div>
           <label
             htmlFor="hh-sector"
-            className="block text-sm font-semibold text-slate-800"
+            className="block text-xs font-medium text-[#475569]"
           >
-            Rua, Beco, Viela ou Bloco *
+            Logradouro (rua, beco, viela ou bloco) *
           </label>
           <input
             id="hh-sector"
@@ -103,7 +103,7 @@ export function HouseholdFormSheet({
             value={sector}
             onChange={(e) => setSector(e.target.value)}
             placeholder="Ex.: Beco da Esperança / Bloco B"
-            className="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-base text-slate-900 placeholder:text-slate-400"
+            className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A] placeholder:text-[#64748B]"
           />
           <datalist id="known-sectors-list">
             {knownSectors.map((s) => (
@@ -116,9 +116,9 @@ export function HouseholdFormSheet({
           <div className="col-span-2">
             <label
               htmlFor="hh-number"
-              className="block text-sm font-semibold text-slate-800"
+              className="block text-xs font-medium text-[#475569]"
             >
-              Nº / Casa / Apto
+              Número / Apto
             </label>
             <input
               id="hh-number"
@@ -126,14 +126,14 @@ export function HouseholdFormSheet({
               value={addressNumber}
               onChange={(e) => setAddressNumber(e.target.value)}
               placeholder="Casa 12"
-              className="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-base text-slate-900 placeholder:text-slate-400"
+              className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A] placeholder:text-[#64748B]"
             />
           </div>
 
           <div className="col-span-3">
             <label
               htmlFor="hh-family"
-              className="block text-sm font-semibold text-slate-800"
+              className="block text-xs font-medium text-[#475569]"
             >
               Família / Responsável *
             </label>
@@ -144,7 +144,7 @@ export function HouseholdFormSheet({
               value={familyName}
               onChange={(e) => setFamilyName(e.target.value)}
               placeholder="Ex.: Família Dona Maria"
-              className="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-base text-slate-900 placeholder:text-slate-400"
+              className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A] placeholder:text-[#64748B]"
             />
           </div>
         </div>
@@ -152,7 +152,7 @@ export function HouseholdFormSheet({
         <div>
           <label
             htmlFor="hh-ref"
-            className="block text-sm font-semibold text-slate-800"
+            className="block text-xs font-medium text-[#475569]"
           >
             Ponto de referência
           </label>
@@ -162,16 +162,16 @@ export function HouseholdFormSheet({
             value={referencePoint}
             onChange={(e) => setReferencePoint(e.target.value)}
             placeholder="Ex.: Portão verde ao lado da escadaria"
-            className="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-base text-slate-900 placeholder:text-slate-400"
+            className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A] placeholder:text-[#64748B]"
           />
         </div>
 
         <div>
           <label
             htmlFor="hh-phone"
-            className="block text-sm font-semibold text-slate-800"
+            className="block text-xs font-medium text-[#475569]"
           >
-            Telefone / WhatsApp da casa
+            Telefone / WhatsApp do domicílio
           </label>
           <input
             id="hh-phone"
@@ -180,15 +180,15 @@ export function HouseholdFormSheet({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="(21) 99999-9999"
-            className="tabular-nums mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-base text-slate-900 placeholder:text-slate-400"
+            className="tabular-nums mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A] placeholder:text-[#64748B]"
           />
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50">
+        <div className="border-t border-[#DCE2E6] pt-2">
           <button
             type="button"
             onClick={() => setShowExtra((v) => !v)}
-            className="flex min-h-[44px] w-full items-center justify-between px-3.5 py-2 text-left text-sm font-semibold text-slate-700"
+            className="flex min-h-[44px] w-full items-center justify-between text-left text-xs font-semibold text-[#475569] hover:text-[#0F172A]"
           >
             <span>Prazo personalizado e observações (opcional)</span>
             {showExtra ? (
@@ -199,13 +199,13 @@ export function HouseholdFormSheet({
           </button>
 
           {showExtra && (
-            <div className="space-y-3 border-t border-slate-200 p-3.5">
+            <div className="space-y-3 pt-2">
               <div>
                 <label
                   htmlFor="hh-interval"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-xs font-medium text-[#475569]"
                 >
-                  Meta de visita em dias (em branco = automático: 15d prioridade / 30d rotina)
+                  Meta de visita em dias (em branco: 15d prioridade / 30d rotina)
                 </label>
                 <input
                   id="hh-interval"
@@ -214,15 +214,15 @@ export function HouseholdFormSheet({
                   max={180}
                   value={customInterval}
                   onChange={(e) => setCustomInterval(e.target.value)}
-                  placeholder="Automático por risco"
-                  className="tabular-nums mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
+                  placeholder="Automático por linha de cuidado"
+                  className="tabular-nums mt-1 h-10 w-full rounded-lg border border-[#DCE2E6] bg-white px-3 text-sm text-[#0F172A]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="hh-notes"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-xs font-medium text-[#475569]"
                 >
                   Observações do domicílio
                 </label>
@@ -232,7 +232,7 @@ export function HouseholdFormSheet({
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   placeholder="Ex.: Melhor horário pela manhã, cachorro no quintal..."
-                  className="mt-1 w-full rounded-lg border border-slate-300 bg-white p-2.5 text-sm text-slate-900"
+                  className="mt-1 w-full rounded-lg border border-[#DCE2E6] bg-white p-2.5 text-sm text-[#0F172A]"
                 />
               </div>
             </div>
@@ -242,7 +242,7 @@ export function HouseholdFormSheet({
         <button
           type="submit"
           disabled={saving}
-          className="flex h-12 w-full items-center justify-center rounded-xl bg-[#0B5C6B] px-4 text-base font-bold text-white hover:bg-[#084753] disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center rounded-lg bg-[#0B5C6B] px-4 text-sm font-semibold text-white hover:bg-[#084753] disabled:opacity-50"
         >
           {saving
             ? 'Salvando...'

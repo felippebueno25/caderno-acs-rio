@@ -2,24 +2,27 @@
 
 @layer base {
   :root {
-    --bg-paper: #F4F6F8;
-    --surface: #FFFFFF;
-    --ink-primary: #0F172A;
-    --ink-secondary: #334155;
-    --border-strong: #CBD5E1;
-    --brand-sus: #0B5C6B;
-    --brand-sus-hover: #084753;
-    --brand-sus-soft: #E6F3F5;
+    --paper: #FFFFFF;
+    --surface-subtle: #F4F5F4;
+    --ink: #0F172A;
+    --ink-muted: #475569;
+    --line: #DCE2E6;
+    --sus-teal: #0B5C6B;
+    --sus-teal-hover: #084753;
+    --sus-teal-soft: #E6F3F5;
+    --urgent: #B91C1C;
+    --soon: #B45309;
+    --ok: #15803D;
   }
 
   html {
-    font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    background-color: var(--bg-paper);
-    color: var(--ink-primary);
+    background-color: var(--paper);
+    color: var(--ink);
     overscroll-behavior-y: none;
   }
 
@@ -36,7 +39,7 @@
   input:focus-visible,
   select:focus-visible,
   textarea:focus-visible {
-    outline: 2px solid var(--brand-sus);
+    outline: 2px solid var(--sus-teal);
     outline-offset: 2px;
   }
 }

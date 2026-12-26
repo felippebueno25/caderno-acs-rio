@@ -9,6 +9,8 @@ export interface CareLineDefinition {
   badgeClass: string;
 }
 
+const NEUTRAL_TAG = 'bg-[#F4F5F4] text-[#334155] border-[#DCE2E6]';
+
 export const CARE_LINES: CareLineDefinition[] = [
   {
     id: 'gestante',
@@ -16,7 +18,7 @@ export const CARE_LINES: CareLineDefinition[] = [
     shortLabel: 'Gestante',
     highPriority: true,
     defaultIntervalDays: 15,
-    badgeClass: 'bg-[#FCE7F3] text-[#9D174D] border-[#F9A8D4]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'puerpera',
@@ -24,7 +26,7 @@ export const CARE_LINES: CareLineDefinition[] = [
     shortLabel: 'Puérpera',
     highPriority: true,
     defaultIntervalDays: 15,
-    badgeClass: 'bg-[#FAE8FF] text-[#86198F] border-[#F0ABFC]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'crianca_menor_2',
@@ -32,7 +34,7 @@ export const CARE_LINES: CareLineDefinition[] = [
     shortLabel: '< 2 anos',
     highPriority: true,
     defaultIntervalDays: 15,
-    badgeClass: 'bg-[#E0F2FE] text-[#075985] border-[#7DD3FC]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'tuberculose',
@@ -40,7 +42,7 @@ export const CARE_LINES: CareLineDefinition[] = [
     shortLabel: 'TB / TDO',
     highPriority: true,
     defaultIntervalDays: 15,
-    badgeClass: 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'hanseniase',
@@ -48,7 +50,7 @@ export const CARE_LINES: CareLineDefinition[] = [
     shortLabel: 'Hanseníase',
     highPriority: true,
     defaultIntervalDays: 15,
-    badgeClass: 'bg-[#FFEDD5] text-[#9A3412] border-[#FDBA74]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'acamado',
@@ -56,7 +58,7 @@ export const CARE_LINES: CareLineDefinition[] = [
     shortLabel: 'Acamado',
     highPriority: true,
     defaultIntervalDays: 15,
-    badgeClass: 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'hipertensao',
@@ -64,7 +66,7 @@ export const CARE_LINES: CareLineDefinition[] = [
     shortLabel: 'HAS',
     highPriority: false,
     defaultIntervalDays: 30,
-    badgeClass: 'bg-[#F1F5F9] text-[#1E293B] border-[#CBD5E1]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'diabetes',
@@ -72,7 +74,7 @@ export const CARE_LINES: CareLineDefinition[] = [
     shortLabel: 'DM',
     highPriority: false,
     defaultIntervalDays: 30,
-    badgeClass: 'bg-[#ECFEFF] text-[#155E75] border-[#A5F3FC]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'idoso_fragil',
@@ -80,7 +82,7 @@ export const CARE_LINES: CareLineDefinition[] = [
     shortLabel: 'Idoso frágil',
     highPriority: false,
     defaultIntervalDays: 30,
-    badgeClass: 'bg-[#F3E8FF] text-[#6B21A8] border-[#D8B4FE]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'saude_mental',
@@ -88,7 +90,7 @@ export const CARE_LINES: CareLineDefinition[] = [
     shortLabel: 'Saúde Mental',
     highPriority: false,
     defaultIntervalDays: 30,
-    badgeClass: 'bg-[#CCFBF1] text-[#115E59] border-[#5EEAD4]',
+    badgeClass: NEUTRAL_TAG,
   },
 ];
 
@@ -112,37 +114,37 @@ export const TASK_CATEGORIES: TaskCategoryDefinition[] = [
     id: 'avisar_sisreg',
     label: 'Avisar vaga SISREG',
     shortLabel: 'SISREG',
-    badgeClass: 'bg-[#DBEAFE] text-[#1E40AF] border-[#93C5FD]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'entregar_exame',
     label: 'Entregar resultado de exame',
     shortLabel: 'Exame',
-    badgeClass: 'bg-[#E0E7FF] text-[#3730A3] border-[#A5B4FC]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'vacinacao',
     label: 'Busca ativa de vacinação',
     shortLabel: 'Vacina',
-    badgeClass: 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'bolsa_familia',
     label: 'Pesagem Bolsa Família',
     shortLabel: 'Bolsa Família',
-    badgeClass: 'bg-[#FEF9C3] text-[#854D0E] border-[#FDE047]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'busca_ativa',
     label: 'Busca ativa / Faltoso',
     shortLabel: 'Busca Ativa',
-    badgeClass: 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]',
+    badgeClass: NEUTRAL_TAG,
   },
   {
     id: 'outro',
-    label: 'Outro lembrete',
+    label: 'Outra pendência',
     shortLabel: 'Outro',
-    badgeClass: 'bg-[#F1F5F9] text-[#334155] border-[#CBD5E1]',
+    badgeClass: NEUTRAL_TAG,
   },
 ];
 
@@ -156,19 +158,19 @@ export const VISIT_STATUS_LABELS: Record<
 > = {
   realizada: {
     label: 'Realizada',
-    badgeClass: 'bg-[#DCFCE7] text-[#166534] border-[#86EFAC]',
+    badgeClass: 'bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]',
   },
   ausente: {
     label: 'Casa fechada / Ausente',
-    badgeClass: 'bg-[#FEF3C7] text-[#92400E] border-[#FCD34D]',
+    badgeClass: 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]',
   },
   recusada: {
     label: 'Recusada',
-    badgeClass: 'bg-[#FEE2E2] text-[#991B1B] border-[#FCA5A5]',
+    badgeClass: 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]',
   },
   mudou_se: {
     label: 'Mudou-se',
-    badgeClass: 'bg-[#F1F5F9] text-[#475569] border-[#CBD5E1]',
+    badgeClass: NEUTRAL_TAG,
   },
 };
 

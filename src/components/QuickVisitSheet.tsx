@@ -22,30 +22,30 @@ const STATUS_OPTIONS: {
   {
     id: 'realizada',
     label: 'Realizada',
-    helper: 'Atualiza o prazo da família',
+    helper: 'Atualiza o prazo',
     icon: CheckCircle2,
-    activeClass: 'border-[#15803D] bg-[#F0FDF4] text-[#14532D]',
+    activeClass: 'border-[#15803D] bg-[#F0FDF4] text-[#15803D]',
   },
   {
     id: 'ausente',
     label: 'Casa fechada',
-    helper: 'Mantém alerta para retorno',
+    helper: 'Mantém alerta de retorno',
     icon: DoorClosed,
-    activeClass: 'border-[#B45309] bg-[#FFFBEB] text-[#78350F]',
+    activeClass: 'border-[#B45309] bg-[#FFFBEB] text-[#B45309]',
   },
   {
     id: 'recusada',
     label: 'Recusada',
-    helper: 'Registra tentativa no histórico',
+    helper: 'Registra no histórico',
     icon: XCircle,
-    activeClass: 'border-[#B91C1C] bg-[#FEF2F2] text-[#7F1D1D]',
+    activeClass: 'border-[#B91C1C] bg-[#FEF2F2] text-[#B91C1C]',
   },
   {
     id: 'mudou_se',
     label: 'Mudou-se',
-    helper: 'Sinaliza atualização cadastral',
+    helper: 'Atualização cadastral',
     icon: Truck,
-    activeClass: 'border-slate-600 bg-slate-100 text-slate-900',
+    activeClass: 'border-[#0F172A] bg-[#F4F5F4] text-[#0F172A]',
   },
 ];
 
@@ -90,15 +90,15 @@ export function QuickVisitSheet({
     <BottomSheet
       open={Boolean(summary)}
       onClose={onClose}
-      title="Registrar visita domiciliar"
-      subtitle={`${summary.household.familyName} — ${summary.household.sector}, ${summary.household.addressNumber}`}
+      title="Registrar visita"
+      subtitle={`${summary.household.familyName}, ${summary.household.sector} ${summary.household.addressNumber}`}
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <span className="block text-sm font-semibold text-slate-800">
+          <span className="block text-xs font-medium text-[#475569]">
             Desfecho da visita
           </span>
-          <div className="mt-1.5 grid grid-cols-2 gap-2.5">
+          <div className="mt-1.5 grid grid-cols-2 gap-2">
             {STATUS_OPTIONS.map((opt) => {
               const Icon = opt.icon;
               const selected = status === opt.id;
@@ -107,13 +107,13 @@ export function QuickVisitSheet({
                   key={opt.id}
                   type="button"
                   onClick={() => setStatus(opt.id)}
-                  className={`flex min-h-[60px] flex-col items-start justify-center rounded-xl border-2 px-3 py-2 text-left transition-colors ${
+                  className={`flex min-h-[58px] flex-col items-start justify-center rounded-lg border px-3 py-2 text-left transition-colors ${
                     selected
                       ? opt.activeClass
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                      : 'border-[#DCE2E6] bg-white text-[#475569] hover:bg-[#F4F5F4]'
                   }`}
                 >
-                  <div className="flex items-center gap-1.5 text-sm font-bold">
+                  <div className="flex items-center gap-1.5 text-sm font-semibold">
                     <Icon className="h-4 w-4 shrink-0" />
                     <span>{opt.label}</span>
                   </div>
@@ -130,7 +130,7 @@ export function QuickVisitSheet({
           <div>
             <label
               htmlFor="visit-reason"
-              className="block text-sm font-semibold text-slate-800"
+              className="block text-xs font-medium text-[#475569]"
             >
               Motivo principal
             </label>
@@ -138,7 +138,7 @@ export function QuickVisitSheet({
               id="visit-reason"
               value={reason}
               onChange={(e) => setReason(e.target.value as VisitReason)}
-              className="mt-1 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm font-medium text-slate-900"
+              className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] bg-white px-3 text-sm text-[#0F172A]"
             >
               {(Object.keys(VISIT_REASON_LABELS) as VisitReason[]).map((key) => (
                 <option key={key} value={key}>
@@ -151,7 +151,7 @@ export function QuickVisitSheet({
           <div>
             <label
               htmlFor="visit-date"
-              className="block text-sm font-semibold text-slate-800"
+              className="block text-xs font-medium text-[#475569]"
             >
               Data da visita
             </label>
@@ -161,7 +161,7 @@ export function QuickVisitSheet({
               required
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="tabular-nums mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-sm font-medium text-slate-900"
+              className="tabular-nums mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A]"
             />
           </div>
         </div>
@@ -169,24 +169,24 @@ export function QuickVisitSheet({
         <div>
           <label
             htmlFor="visit-notes"
-            className="block text-sm font-semibold text-slate-800"
+            className="block text-xs font-medium text-[#475569]"
           >
-            Observação rápida (opcional)
+            Observação (opcional)
           </label>
           <textarea
             id="visit-notes"
             rows={2}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Ex.: Conferido cartão da gestante, PA aferida, entregue aviso..."
-            className="mt-1 w-full rounded-xl border border-slate-300 p-3 text-sm text-slate-900 placeholder:text-slate-400"
+            placeholder="Ex.: Conferido cartão da gestante, PA aferida..."
+            className="mt-1 w-full rounded-lg border border-[#DCE2E6] p-3 text-sm text-[#0F172A] placeholder:text-[#64748B]"
           />
         </div>
 
         <button
           type="submit"
           disabled={saving}
-          className="flex h-12 w-full items-center justify-center rounded-xl bg-[#0B5C6B] px-4 text-base font-bold text-white hover:bg-[#084753] disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center rounded-lg bg-[#0B5C6B] px-4 text-sm font-semibold text-white hover:bg-[#084753] disabled:opacity-50"
         >
           {saving ? 'Salvando...' : 'Salvar visita'}
         </button>

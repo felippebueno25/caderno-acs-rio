@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Plus, Search, X } from 'lucide-react';
+import { Plus, Search, SlidersHorizontal, X } from 'lucide-react';
 import { CARE_LINES } from '../domain/careLines';
 import type { CareLine, HouseholdSummary } from '../types/models';
 import { HouseholdCard } from '../components/HouseholdCard';
@@ -30,15 +30,21 @@ export function MicroareaPage({
   const [query, setQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<StatusFilter>('todos');
   const [selectedCareLine, setSelectedCareLine] = useState<CareLine | null>(null);
+  const [showCareFilters, setShowCareFilters] = useState(false);
 
-  const careLineCounts = useMemo(() => {
+  const populatedCareLines = useMemo(() => {
     const counts = new Map<CareLine, number>();
     for (const s of summaries) {
       for (const line of s.careLines) {
         counts.set(line, (counts.get(line) ?? 0) + 1);
       }
     }
-    return counts;
+    return CARE_LINES.filter((line) => (counts.get(line.id) ?? 0) > 0).map(
+      (line) => ({
+        ...line,
+        count: counts.get(line.id) ?? 0,
+      }),
+    );
   }, [summaries]);
 
   const filteredSummaries = useMemo(() => {
@@ -95,20 +101,14 @@ export function MicroareaPage({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <div>
-          <h2 className="text-lg font-bold text-slate-900">
-            Microárea ({summaries.length}{' '}
-            {summaries.length === 1 ? 'domicílio' : 'domicílios'})
-          </h2>
-          <p className="text-xs text-slate-600">
-            Agrupado por rua, beco ou bloco para facilitar seu roteiro
-          </p>
-        </div>
+        <h2 className="text-base font-semibold text-[#0F172A]">
+          Microárea ({summaries.length})
+        </h2>
 
         <button
           type="button"
           onClick={onNewHousehold}
-          className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-[#0B5C6B] px-3.5 text-sm font-bold text-white hover:bg-[#084753]"
+          className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg bg-[#0B5C6B] px-3.5 text-sm font-semibold text-white hover:bg-[#084753]"
         >
           <Plus className="h-4 w-4" />
           <span>Domicílio</span>
@@ -117,88 +117,107 @@ export function MicroareaPage({
 
       {/* Busca instantânea */}
       <div className="relative">
-        <Search className="pointer-events-none absolute top-3.5 left-3.5 h-5 w-5 text-slate-400" />
+        <Search className="pointer-events-none absolute top-3 left-3.5 h-5 w-5 text-[#475569]" />
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Buscar morador, rua, beco, CNS ou VitaCare..."
+          placeholder="Buscar morador, logradouro, CNS ou VitaCare"
           aria-label="Buscar na microárea"
-          className="h-12 w-full rounded-xl border border-slate-300 bg-white pr-10 pl-11 text-base text-slate-900 placeholder:text-slate-400"
+          className="h-11 w-full rounded-lg border border-[#DCE2E6] bg-[#F4F5F4] pr-10 pl-11 text-sm text-[#0F172A] placeholder:text-[#64748B] focus:bg-white"
         />
         {query && (
           <button
             type="button"
             onClick={() => setQuery('')}
             aria-label="Limpar busca"
-            className="absolute top-1.5 right-1.5 flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"
+            className="absolute top-1 right-1 flex h-9 w-9 items-center justify-center rounded-md text-[#475569] hover:bg-[#E2E8F0]"
           >
             <X className="h-4 w-4" />
           </button>
         )}
       </div>
 
-      {/* Filtros de status */}
-      <div className="flex flex-wrap gap-2">
-        {(
-          [
-            { id: 'todos', label: 'Todos' },
-            { id: 'atrasadas', label: 'Em atraso' },
-            { id: 'prioridade15', label: 'Prioridade 15 dias' },
-          ] as { id: StatusFilter; label: string }[]
-        ).map((tab) => {
-          const active = statusFilter === tab.id;
-          return (
-            <button
-              key={tab.id}
-              type="button"
-              onClick={() => setStatusFilter(tab.id)}
-              className={`min-h-[38px] rounded-xl border px-3.5 text-xs font-bold transition-colors ${
-                active
-                  ? 'border-[#0B5C6B] bg-[#0B5C6B] text-white'
-                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-              }`}
-            >
-              {tab.label}
-            </button>
-          );
-        })}
+      {/* Filtros de status + botão de linhas de cuidado */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap gap-1.5">
+          {(
+            [
+              { id: 'todos', label: 'Todos' },
+              { id: 'atrasadas', label: 'Em atraso' },
+              { id: 'prioridade15', label: 'Prioridade 15d' },
+            ] as { id: StatusFilter; label: string }[]
+          ).map((tab) => {
+            const active = statusFilter === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setStatusFilter(tab.id)}
+                className={`min-h-[38px] rounded-lg border px-3 text-xs font-semibold transition-colors ${
+                  active
+                    ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                    : 'border-[#DCE2E6] bg-white text-[#475569] hover:bg-[#F4F5F4]'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {populatedCareLines.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setShowCareFilters((v) => !v)}
+            aria-expanded={showCareFilters}
+            className={`flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 text-xs font-semibold transition-colors ${
+              selectedCareLine || showCareFilters
+                ? 'border-[#0B5C6B] bg-[#E6F3F5] text-[#0B5C6B]'
+                : 'border-[#DCE2E6] bg-white text-[#475569] hover:bg-[#F4F5F4]'
+            }`}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span>Filtros{selectedCareLine ? ' (1)' : ''}</span>
+          </button>
+        )}
       </div>
 
-      {/* Filtros por Linha de Cuidado SMS-Rio */}
-      <div
-        aria-label="Filtrar por linha de cuidado"
-        className="-mx-3.5 flex gap-2 overflow-x-auto px-3.5 pb-1"
-      >
-        {CARE_LINES.map((line) => {
-          const count = careLineCounts.get(line.id) ?? 0;
-          const selected = selectedCareLine === line.id;
-          return (
-            <button
-              key={line.id}
-              type="button"
-              onClick={() =>
-                setSelectedCareLine((prev) => (prev === line.id ? null : line.id))
-              }
-              className={`tabular-nums flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-xl border px-3 text-xs font-bold transition-colors ${
-                selected
-                  ? `${line.badgeClass} ring-2 ring-slate-900/20`
-                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
-              }`}
-            >
-              <span>{line.shortLabel}</span>
-              <span className="rounded bg-black/8 px-1.5 py-0.5 text-[11px]">
-                {count}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+      {/* Linhas de cuidado com ≥ 1 domicílio (sob demanda) */}
+      {(showCareFilters || selectedCareLine) && populatedCareLines.length > 0 && (
+        <div
+          aria-label="Filtrar por linha de cuidado"
+          className="flex flex-wrap gap-1.5 border-t border-[#DCE2E6] pt-3"
+        >
+          {populatedCareLines.map((line) => {
+            const selected = selectedCareLine === line.id;
+            return (
+              <button
+                key={line.id}
+                type="button"
+                onClick={() =>
+                  setSelectedCareLine((prev) =>
+                    prev === line.id ? null : line.id,
+                  )
+                }
+                className={`tabular-nums flex min-h-[36px] items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition-colors ${
+                  selected
+                    ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                    : 'border-[#DCE2E6] bg-[#F4F5F4] text-[#334155] hover:bg-[#E2E8F0]'
+                }`}
+              >
+                <span>{line.shortLabel}</span>
+                <span className="opacity-75">{line.count}</span>
+              </button>
+            );
+          })}
+        </div>
+      )}
 
-      {/* Lista agrupada por setor/logradouro */}
+      {/* Lista agrupada por logradouro */}
       {groupedBySector.length === 0 ? (
-        <div className="rounded-xl border border-slate-300 bg-white p-6 text-center">
-          <p className="text-sm font-semibold text-slate-800">
+        <div className="border-y border-[#DCE2E6] py-8 text-center">
+          <p className="text-sm font-medium text-[#475569]">
             Nenhum domicílio encontrado com esses filtros.
           </p>
           {(query || statusFilter !== 'todos' || selectedCareLine) && (
@@ -209,27 +228,27 @@ export function MicroareaPage({
                 setStatusFilter('todos');
                 setSelectedCareLine(null);
               }}
-              className="mt-3 rounded-xl border border-slate-300 bg-slate-50 px-4 py-2 text-xs font-bold text-slate-800 hover:bg-slate-100"
+              className="mt-3 text-sm font-semibold text-[#0B5C6B] hover:underline"
             >
               Limpar filtros
             </button>
           )}
         </div>
       ) : (
-        <div className="space-y-5">
+        <div className="space-y-6 pt-1">
           {groupedBySector.map((group) => (
-            <section key={group.sector} className="space-y-2">
-              <div className="flex items-baseline justify-between border-b border-slate-300 pb-1">
-                <h3 className="text-sm font-extrabold text-slate-800">
+            <section key={group.sector}>
+              <div className="flex items-baseline justify-between border-b border-[#0F172A]/15 pb-1.5">
+                <h3 className="text-sm font-semibold text-[#0F172A]">
                   {group.sector}
                 </h3>
-                <span className="tabular-nums text-xs font-semibold text-slate-600">
+                <span className="tabular-nums text-xs text-[#475569]">
                   {group.items.length}{' '}
-                  {group.items.length === 1 ? 'casa' : 'casas'}
+                  {group.items.length === 1 ? 'domicílio' : 'domicílios'}
                 </span>
               </div>
 
-              <div className="space-y-2.5">
+              <div className="divide-y divide-[#DCE2E6] border-b border-[#DCE2E6]">
                 {group.items.map((summary) => (
                   <HouseholdCard
                     key={summary.household.id}

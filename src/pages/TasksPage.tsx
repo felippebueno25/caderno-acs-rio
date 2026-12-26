@@ -29,7 +29,9 @@ export function TasksPage({
   onEditTask,
   onOpenHousehold,
 }: TasksPageProps) {
-  const [viewStatus, setViewStatus] = useState<'pendente' | 'concluida'>('pendente');
+  const [viewStatus, setViewStatus] = useState<'pendente' | 'concluida'>(
+    'pendente',
+  );
   const [selectedCategory, setSelectedCategory] = useState<TaskCategory | null>(
     null,
   );
@@ -43,19 +45,12 @@ export function TasksPage({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <div>
-          <h2 className="text-lg font-bold text-slate-900">
-            Pendências e busca ativa
-          </h2>
-          <p className="text-xs text-slate-600">
-            Avisos de SISREG, entrega de exames, vacinas e pesagem
-          </p>
-        </div>
+        <h2 className="text-base font-semibold text-[#0F172A]">Pendências</h2>
 
         <button
           type="button"
           onClick={onNewTask}
-          className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl bg-[#0B5C6B] px-3.5 text-sm font-bold text-white hover:bg-[#084753]"
+          className="flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-lg bg-[#0B5C6B] px-3.5 text-sm font-semibold text-white hover:bg-[#084753]"
         >
           <Plus className="h-4 w-4" />
           <span>Pendência</span>
@@ -63,14 +58,14 @@ export function TasksPage({
       </div>
 
       {/* Alternar Pendentes / Concluídas */}
-      <div className="grid grid-cols-2 rounded-xl border border-slate-300 bg-white p-1">
+      <div className="flex gap-6 border-b border-[#DCE2E6]">
         <button
           type="button"
           onClick={() => setViewStatus('pendente')}
-          className={`min-h-[40px] rounded-lg text-sm font-bold transition-colors ${
+          className={`min-h-[42px] border-b-2 text-sm font-semibold transition-colors ${
             viewStatus === 'pendente'
-              ? 'bg-[#0B5C6B] text-white'
-              : 'text-slate-700 hover:bg-slate-50'
+              ? 'border-[#0B5C6B] text-[#0B5C6B]'
+              : 'border-transparent text-[#475569] hover:text-[#0F172A]'
           }`}
         >
           Pendentes ({pendingTasks.length})
@@ -78,10 +73,10 @@ export function TasksPage({
         <button
           type="button"
           onClick={() => setViewStatus('concluida')}
-          className={`min-h-[40px] rounded-lg text-sm font-bold transition-colors ${
+          className={`min-h-[42px] border-b-2 text-sm font-semibold transition-colors ${
             viewStatus === 'concluida'
-              ? 'bg-[#0B5C6B] text-white'
-              : 'text-slate-700 hover:bg-slate-50'
+              ? 'border-[#0B5C6B] text-[#0B5C6B]'
+              : 'border-transparent text-[#475569] hover:text-[#0F172A]'
           }`}
         >
           Concluídas ({completedTasks.length})
@@ -89,14 +84,14 @@ export function TasksPage({
       </div>
 
       {/* Filtro por Categoria */}
-      <div className="-mx-3.5 flex gap-2 overflow-x-auto px-3.5 pb-1">
+      <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1">
         <button
           type="button"
           onClick={() => setSelectedCategory(null)}
-          className={`min-h-[36px] shrink-0 rounded-xl border px-3 text-xs font-bold ${
+          className={`min-h-[36px] shrink-0 rounded-lg border px-3 text-xs font-semibold ${
             selectedCategory === null
-              ? 'border-[#0B5C6B] bg-[#E6F3F5] text-[#0B5C6B]'
-              : 'border-slate-300 bg-white text-slate-700'
+              ? 'border-[#0F172A] bg-[#0F172A] text-white'
+              : 'border-[#DCE2E6] bg-white text-[#475569]'
           }`}
         >
           Todas
@@ -110,10 +105,10 @@ export function TasksPage({
               onClick={() =>
                 setSelectedCategory((prev) => (prev === cat.id ? null : cat.id))
               }
-              className={`min-h-[36px] shrink-0 rounded-xl border px-3 text-xs font-bold ${
+              className={`min-h-[36px] shrink-0 rounded-lg border px-3 text-xs font-medium ${
                 active
-                  ? `${cat.badgeClass} ring-2 ring-slate-900/15`
-                  : 'border-slate-300 bg-white text-slate-700'
+                  ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                  : 'border-[#DCE2E6] bg-[#F4F5F4] text-[#334155]'
               }`}
             >
               {cat.shortLabel}
@@ -123,13 +118,13 @@ export function TasksPage({
       </div>
 
       {filteredTasks.length === 0 ? (
-        <div className="rounded-xl border border-slate-300 bg-white p-6 text-center text-sm text-slate-600">
+        <div className="border-y border-[#DCE2E6] py-8 text-center text-sm text-[#475569]">
           {viewStatus === 'pendente'
             ? 'Nenhuma pendência aberta nesta categoria.'
             : 'Nenhuma pendência concluída encontrada.'}
         </div>
       ) : (
-        <div className="space-y-2.5">
+        <div className="divide-y divide-[#DCE2E6] border-y border-[#DCE2E6]">
           {filteredTasks.map((task) => {
             const cat = TASK_CATEGORY_MAP[task.category];
             const hhSummary = task.householdId
@@ -143,8 +138,8 @@ export function TasksPage({
             return (
               <div
                 key={task.id}
-                className={`flex items-start gap-2.5 rounded-xl border border-slate-300 bg-white p-3.5 ${
-                  isDone ? 'opacity-75' : ''
+                className={`flex items-start gap-3 py-3.5 ${
+                  isDone ? 'opacity-65' : ''
                 }`}
               >
                 <button
@@ -153,10 +148,10 @@ export function TasksPage({
                   aria-label={
                     isDone ? `Reabrir ${task.title}` : `Concluir ${task.title}`
                   }
-                  className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 ${
+                  className={`mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border ${
                     isDone
-                      ? 'border-emerald-600 bg-emerald-600 text-white'
-                      : 'border-slate-400 text-slate-600 hover:border-[#15803D] hover:bg-emerald-50 hover:text-[#15803D]'
+                      ? 'border-[#15803D] bg-[#15803D] text-white'
+                      : 'border-[#94A3B8] text-[#475569] hover:border-[#15803D] hover:bg-[#F0FDF4] hover:text-[#15803D]'
                   }`}
                 >
                   {isDone ? (
@@ -167,35 +162,35 @@ export function TasksPage({
                 </button>
 
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span
-                      className={`rounded-md border px-2 py-0.5 text-[11px] font-bold ${cat.badgeClass}`}
-                    >
-                      {cat.shortLabel}
-                    </span>
-                    {task.priority === 'alta' && !isDone && (
-                      <span className="rounded-md border border-red-300 bg-red-50 px-2 py-0.5 text-[11px] font-bold text-red-900">
-                        Urgente
-                      </span>
-                    )}
-                    {task.dueDate && (
-                      <span className="tabular-nums text-xs font-medium text-slate-600">
-                        Prazo: {formatShortDatePtBr(task.dueDate)}
-                      </span>
-                    )}
-                  </div>
-
                   <p
-                    className={`mt-1 text-sm font-bold text-slate-900 ${
+                    className={`text-[15px] font-semibold text-[#0F172A] ${
                       isDone ? 'line-through' : ''
                     }`}
                   >
                     {task.title}
                   </p>
 
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
+                    <span
+                      className={`rounded border px-1.5 py-0.5 text-[11px] font-medium ${cat.badgeClass}`}
+                    >
+                      {cat.shortLabel}
+                    </span>
+                    {task.priority === 'alta' && !isDone && (
+                      <span className="font-semibold text-[#B91C1C]">
+                        Urgente
+                      </span>
+                    )}
+                    {task.dueDate && (
+                      <span className="tabular-nums text-[#475569]">
+                        Prazo {formatShortDatePtBr(task.dueDate)}
+                      </span>
+                    )}
+                  </div>
+
                   {resident && (
-                    <p className="mt-0.5 text-xs font-medium text-slate-700">
-                      Paciente: {resident.name}
+                    <p className="mt-1 text-xs text-[#475569]">
+                      Morador: {resident.name}
                     </p>
                   )}
 
@@ -203,26 +198,26 @@ export function TasksPage({
                     <button
                       type="button"
                       onClick={() => onOpenHousehold(hhSummary.household.id)}
-                      className="mt-1 text-left text-xs font-bold text-[#0B5C6B] hover:underline"
+                      className="mt-1 text-left text-xs font-semibold text-[#0B5C6B] hover:underline"
                     >
-                      {hhSummary.household.familyName} —{' '}
-                      {hhSummary.household.sector},{' '}
+                      {hhSummary.household.familyName},{' '}
+                      {hhSummary.household.sector}{' '}
                       {hhSummary.household.addressNumber}
                     </button>
                   )}
 
                   {task.notes && (
-                    <p className="mt-1 text-xs text-slate-600">{task.notes}</p>
+                    <p className="mt-1 text-xs text-[#475569]">{task.notes}</p>
                   )}
                 </div>
 
-                <div className="flex shrink-0 flex-col gap-1">
+                <div className="flex shrink-0 items-center gap-0.5">
                   {!isDone && (
                     <button
                       type="button"
                       onClick={() => onEditTask(task)}
                       aria-label={`Editar ${task.title}`}
-                      className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"
+                      className="flex h-10 w-10 items-center justify-center rounded-lg text-[#475569] hover:bg-[#F4F5F4]"
                     >
                       <Edit3 className="h-4 w-4" />
                     </button>
@@ -235,7 +230,7 @@ export function TasksPage({
                       }
                     }}
                     aria-label={`Excluir ${task.title}`}
-                    className="flex h-9 w-9 items-center justify-center rounded-lg text-slate-400 hover:bg-red-50 hover:text-red-700"
+                    className="flex h-10 w-10 items-center justify-center rounded-lg text-[#475569] hover:bg-[#FEF2F2] hover:text-[#B91C1C]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>

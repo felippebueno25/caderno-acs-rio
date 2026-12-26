@@ -106,7 +106,7 @@ export function ResidentFormSheet({
           <div className="sm:col-span-2">
             <label
               htmlFor="res-name"
-              className="block text-sm font-semibold text-slate-800"
+              className="block text-xs font-medium text-[#475569]"
             >
               Nome do morador *
             </label>
@@ -117,14 +117,14 @@ export function ResidentFormSheet({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Nome completo"
-              className="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-base text-slate-900 placeholder:text-slate-400"
+              className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A] placeholder:text-[#64748B]"
             />
           </div>
 
           <div>
             <label
               htmlFor="res-nick"
-              className="block text-sm font-semibold text-slate-800"
+              className="block text-xs font-medium text-[#475569]"
             >
               Apelido
             </label>
@@ -134,7 +134,7 @@ export function ResidentFormSheet({
               value={nickname}
               onChange={(e) => setNickname(e.target.value)}
               placeholder="Ex.: Dona Neuza"
-              className="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-base text-slate-900 placeholder:text-slate-400"
+              className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A] placeholder:text-[#64748B]"
             />
           </div>
         </div>
@@ -143,7 +143,7 @@ export function ResidentFormSheet({
           <div>
             <label
               htmlFor="res-birth"
-              className="block text-sm font-semibold text-slate-800"
+              className="block text-xs font-medium text-[#475569]"
             >
               Nascimento
             </label>
@@ -152,14 +152,14 @@ export function ResidentFormSheet({
               type="date"
               value={birthDate}
               onChange={(e) => setBirthDate(e.target.value)}
-              className="tabular-nums mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-sm text-slate-900"
+              className="tabular-nums mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A]"
             />
           </div>
 
           <div>
             <label
               htmlFor="res-phone"
-              className="block text-sm font-semibold text-slate-800"
+              className="block text-xs font-medium text-[#475569]"
             >
               Celular / WhatsApp
             </label>
@@ -170,17 +170,17 @@ export function ResidentFormSheet({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="(21) 99999-9999"
-              className="tabular-nums mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-sm text-slate-900 placeholder:text-slate-400"
+              className="tabular-nums mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A] placeholder:text-[#64748B]"
             />
           </div>
         </div>
 
-        <div className="space-y-2.5">
+        <div className="space-y-3">
           <div>
-            <span className="block text-sm font-semibold text-slate-800">
-              Linhas de cuidado — Prioridade quinzenal (15 dias)
+            <span className="block text-xs font-medium text-[#475569]">
+              Linhas de cuidado prioritárias (15 dias)
             </span>
-            <div className="mt-1.5 flex flex-wrap gap-2">
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
               {highPriorityLines.map((line) => {
                 const selected = careLines.includes(line.id);
                 return (
@@ -188,10 +188,10 @@ export function ResidentFormSheet({
                     key={line.id}
                     type="button"
                     onClick={() => toggleCareLine(line.id)}
-                    className={`flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
+                    className={`flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                       selected
-                        ? `${line.badgeClass} ring-2 ring-slate-900/15`
-                        : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                        ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                        : 'border-[#DCE2E6] bg-[#F4F5F4] text-[#334155] hover:bg-[#E2E8F0]'
                     }`}
                   >
                     {selected && <Check className="h-3.5 w-3.5" />}
@@ -203,10 +203,10 @@ export function ResidentFormSheet({
           </div>
 
           <div>
-            <span className="block text-sm font-semibold text-slate-800">
+            <span className="block text-xs font-medium text-[#475569]">
               Acompanhamento regular (30 dias)
             </span>
-            <div className="mt-1.5 flex flex-wrap gap-2">
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
               {regularLines.map((line) => {
                 const selected = careLines.includes(line.id);
                 return (
@@ -214,10 +214,10 @@ export function ResidentFormSheet({
                     key={line.id}
                     type="button"
                     onClick={() => toggleCareLine(line.id)}
-                    className={`flex min-h-[38px] items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
+                    className={`flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                       selected
-                        ? `${line.badgeClass} ring-2 ring-slate-900/15`
-                        : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                        ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                        : 'border-[#DCE2E6] bg-[#F4F5F4] text-[#334155] hover:bg-[#E2E8F0]'
                     }`}
                   >
                     {selected && <Check className="h-3.5 w-3.5" />}
@@ -232,7 +232,7 @@ export function ResidentFormSheet({
         <div>
           <label
             htmlFor="res-notes"
-            className="block text-sm font-semibold text-slate-800"
+            className="block text-xs font-medium text-[#475569]"
           >
             Anotações clínicas ou de acompanhamento
           </label>
@@ -242,15 +242,15 @@ export function ResidentFormSheet({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Ex.: 32 semanas de pré-natal, toma losartana, verificar vacina..."
-            className="mt-1 w-full rounded-xl border border-slate-300 p-2.5 text-sm text-slate-900 placeholder:text-slate-400"
+            className="mt-1 w-full rounded-lg border border-[#DCE2E6] p-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B]"
           />
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50">
+        <div className="border-t border-[#DCE2E6] pt-2">
           <button
             type="button"
             onClick={() => setShowSusFields((v) => !v)}
-            className="flex min-h-[44px] w-full items-center justify-between px-3.5 py-2 text-left text-sm font-semibold text-slate-700"
+            className="flex min-h-[44px] w-full items-center justify-between text-left text-xs font-semibold text-[#475569] hover:text-[#0F172A]"
           >
             <span>Dados opcionais do SUS (VitaCare, CNS, CPF)</span>
             {showSusFields ? (
@@ -261,13 +261,13 @@ export function ResidentFormSheet({
           </button>
 
           {showSusFields && (
-            <div className="space-y-3 border-t border-slate-200 p-3.5">
+            <div className="space-y-3 pt-2">
               <div>
                 <label
                   htmlFor="res-vitacare"
-                  className="block text-xs font-semibold text-slate-700"
+                  className="block text-xs font-medium text-[#475569]"
                 >
-                  Nº Prontuário VitaCare
+                  Prontuário VitaCare
                 </label>
                 <input
                   id="res-vitacare"
@@ -275,7 +275,7 @@ export function ResidentFormSheet({
                   value={vitacareId}
                   onChange={(e) => setVitacareId(e.target.value)}
                   placeholder="Ex.: CF-40291"
-                  className="tabular-nums mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
+                  className="tabular-nums mt-1 h-10 w-full rounded-lg border border-[#DCE2E6] bg-white px-3 text-sm text-[#0F172A]"
                 />
               </div>
 
@@ -283,7 +283,7 @@ export function ResidentFormSheet({
                 <div>
                   <label
                     htmlFor="res-cns"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-medium text-[#475569]"
                   >
                     Cartão SUS (CNS)
                   </label>
@@ -294,14 +294,14 @@ export function ResidentFormSheet({
                     value={cns}
                     onChange={(e) => setCns(e.target.value)}
                     placeholder="15 dígitos"
-                    className="tabular-nums mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
+                    className="tabular-nums mt-1 h-10 w-full rounded-lg border border-[#DCE2E6] bg-white px-3 text-sm text-[#0F172A]"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="res-cpf"
-                    className="block text-xs font-semibold text-slate-700"
+                    className="block text-xs font-medium text-[#475569]"
                   >
                     CPF
                   </label>
@@ -312,7 +312,7 @@ export function ResidentFormSheet({
                     value={cpf}
                     onChange={(e) => setCpf(e.target.value)}
                     placeholder="000.000.000-00"
-                    className="tabular-nums mt-1 h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900"
+                    className="tabular-nums mt-1 h-10 w-full rounded-lg border border-[#DCE2E6] bg-white px-3 text-sm text-[#0F172A]"
                   />
                 </div>
               </div>
@@ -323,7 +323,7 @@ export function ResidentFormSheet({
         <button
           type="submit"
           disabled={saving}
-          className="flex h-12 w-full items-center justify-center rounded-xl bg-[#0B5C6B] px-4 text-base font-bold text-white hover:bg-[#084753] disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center rounded-lg bg-[#0B5C6B] px-4 text-sm font-semibold text-white hover:bg-[#084753] disabled:opacity-50"
         >
           {saving
             ? 'Salvando...'

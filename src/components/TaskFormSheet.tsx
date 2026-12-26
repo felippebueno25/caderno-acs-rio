@@ -90,15 +90,15 @@ export function TaskFormSheet({
     <BottomSheet
       open={open}
       onClose={onClose}
-      title={existing ? 'Editar pendência' : 'Nova pendência ou busca ativa'}
-      subtitle="Lembretes de SISREG, entrega de exames, vacinação ou Bolsa Família"
+      title={existing ? 'Editar pendência' : 'Nova pendência'}
+      subtitle="SISREG, entrega de exames, vacinação, Bolsa Família ou busca ativa"
     >
       <form onSubmit={handleSubmit} className="space-y-3.5">
         <div>
-          <span className="block text-sm font-semibold text-slate-800">
-            Tipo de pendência
+          <span className="block text-xs font-medium text-[#475569]">
+            Categoria
           </span>
-          <div className="mt-1.5 flex flex-wrap gap-2">
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
             {TASK_CATEGORIES.map((cat) => {
               const selected = category === cat.id;
               return (
@@ -106,10 +106,10 @@ export function TaskFormSheet({
                   key={cat.id}
                   type="button"
                   onClick={() => setCategory(cat.id)}
-                  className={`min-h-[38px] rounded-xl border px-3 py-1.5 text-xs font-bold transition-colors ${
+                  className={`min-h-[38px] rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                     selected
-                      ? `${cat.badgeClass} ring-2 ring-slate-900/15`
-                      : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                      ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                      : 'border-[#DCE2E6] bg-[#F4F5F4] text-[#334155] hover:bg-[#E2E8F0]'
                   }`}
                 >
                   {cat.shortLabel}
@@ -122,7 +122,7 @@ export function TaskFormSheet({
         <div>
           <label
             htmlFor="tsk-title"
-            className="block text-sm font-semibold text-slate-800"
+            className="block text-xs font-medium text-[#475569]"
           >
             O que precisa ser feito? *
           </label>
@@ -133,7 +133,7 @@ export function TaskFormSheet({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="Ex.: Avisar consulta de cardiologia pelo SISREG"
-            className="mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-base text-slate-900 placeholder:text-slate-400"
+            className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A] placeholder:text-[#64748B]"
           />
         </div>
 
@@ -141,7 +141,7 @@ export function TaskFormSheet({
           <div>
             <label
               htmlFor="tsk-hh"
-              className="block text-sm font-semibold text-slate-800"
+              className="block text-xs font-medium text-[#475569]"
             >
               Domicílio vinculado
             </label>
@@ -152,7 +152,7 @@ export function TaskFormSheet({
                 setHouseholdId(e.target.value);
                 setResidentId('');
               }}
-              className="mt-1 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900"
+              className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] bg-white px-3 text-sm text-[#0F172A]"
             >
               <option value="">Sem domicílio específico</option>
               {households.map((hh) => (
@@ -166,7 +166,7 @@ export function TaskFormSheet({
           <div>
             <label
               htmlFor="tsk-res"
-              className="block text-sm font-semibold text-slate-800"
+              className="block text-xs font-medium text-[#475569]"
             >
               Morador (opcional)
             </label>
@@ -175,9 +175,9 @@ export function TaskFormSheet({
               value={residentId}
               disabled={!householdId || filteredResidents.length === 0}
               onChange={(e) => setResidentId(e.target.value)}
-              className="mt-1 h-11 w-full rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900 disabled:bg-slate-100 disabled:text-slate-400"
+              className="mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] bg-white px-3 text-sm text-[#0F172A] disabled:bg-[#F4F5F4] disabled:text-[#94A3B8]"
             >
-              <option value="">Toda a família</option>
+              <option value="">Todo o domicílio</option>
               {filteredResidents.map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.name}
@@ -189,17 +189,17 @@ export function TaskFormSheet({
 
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <span className="block text-sm font-semibold text-slate-800">
+            <span className="block text-xs font-medium text-[#475569]">
               Prioridade
             </span>
             <div className="mt-1 grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setPriority('normal')}
-                className={`h-11 rounded-xl border text-sm font-bold ${
+                className={`h-11 rounded-lg border text-sm font-semibold ${
                   priority === 'normal'
-                    ? 'border-[#0B5C6B] bg-[#E6F3F5] text-[#0B5C6B]'
-                    : 'border-slate-300 bg-white text-slate-700'
+                    ? 'border-[#0F172A] bg-[#0F172A] text-white'
+                    : 'border-[#DCE2E6] bg-white text-[#475569]'
                 }`}
               >
                 Normal
@@ -207,10 +207,10 @@ export function TaskFormSheet({
               <button
                 type="button"
                 onClick={() => setPriority('alta')}
-                className={`h-11 rounded-xl border text-sm font-bold ${
+                className={`h-11 rounded-lg border text-sm font-semibold ${
                   priority === 'alta'
-                    ? 'border-[#B91C1C] bg-[#FEF2F2] text-[#991B1B]'
-                    : 'border-slate-300 bg-white text-slate-700'
+                    ? 'border-[#B91C1C] bg-[#FEF2F2] text-[#B91C1C]'
+                    : 'border-[#DCE2E6] bg-white text-[#475569]'
                 }`}
               >
                 Urgente
@@ -221,7 +221,7 @@ export function TaskFormSheet({
           <div>
             <label
               htmlFor="tsk-due"
-              className="block text-sm font-semibold text-slate-800"
+              className="block text-xs font-medium text-[#475569]"
             >
               Prazo (opcional)
             </label>
@@ -230,7 +230,7 @@ export function TaskFormSheet({
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="tabular-nums mt-1 h-11 w-full rounded-xl border border-slate-300 px-3 text-sm text-slate-900"
+              className="tabular-nums mt-1 h-11 w-full rounded-lg border border-[#DCE2E6] px-3 text-sm text-[#0F172A]"
             />
           </div>
         </div>
@@ -238,7 +238,7 @@ export function TaskFormSheet({
         <div>
           <label
             htmlFor="tsk-notes"
-            className="block text-sm font-semibold text-slate-800"
+            className="block text-xs font-medium text-[#475569]"
           >
             Detalhes (opcional)
           </label>
@@ -248,14 +248,14 @@ export function TaskFormSheet({
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Ex.: Levar protocolo impresso, data do exame..."
-            className="mt-1 w-full rounded-xl border border-slate-300 p-2.5 text-sm text-slate-900 placeholder:text-slate-400"
+            className="mt-1 w-full rounded-lg border border-[#DCE2E6] p-2.5 text-sm text-[#0F172A] placeholder:text-[#64748B]"
           />
         </div>
 
         <button
           type="submit"
           disabled={saving}
-          className="flex h-12 w-full items-center justify-center rounded-xl bg-[#0B5C6B] px-4 text-base font-bold text-white hover:bg-[#084753] disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center rounded-lg bg-[#0B5C6B] px-4 text-sm font-semibold text-white hover:bg-[#084753] disabled:opacity-50"
         >
           {saving
             ? 'Salvando...'

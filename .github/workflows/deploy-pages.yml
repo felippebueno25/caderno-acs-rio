@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - skills-version
   workflow_dispatch:
 
 permissions:
@@ -19,26 +20,48 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout main
         uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main-app
+
+      - name: Checkout skills-version
+        uses: actions/checkout@v4
+        with:
+          ref: skills-version
+          path: minimal-app
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: 'npm'
 
-      - name: Install dependencies
-        run: npm ci
+      - name: Install, test and build main
+        working-directory: main-app
+        env:
+          VITE_BASE_PATH: /caderno-acs-rio/
+        run: |
+          npm ci
+          npm test -- --run
+          npm run build
 
-      - name: Run automated tests
-        run: npm test -- --run
+      - name: Install, test and build skills-version (/minimalista/)
+        working-directory: minimal-app
+        env:
+          VITE_BASE_PATH: /caderno-acs-rio/minimalista/
+        run: |
+          npm ci
+          npm test -- --run
+          npm run build
 
-      - name: Build PWA for GitHub Pages
-        run: npm run build
-
-      - name: Add SPA 404 fallback
-        run: cp dist/index.html dist/404.html
+      - name: Assemble combined Pages site
+        run: |
+          mkdir -p site/minimalista
+          cp -r main-app/dist/. site/
+          cp site/index.html site/404.html
+          cp -r minimal-app/dist/. site/minimalista/
+          cp site/minimalista/index.html site/minimalista/404.html
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -46,7 +69,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './dist'
+          path: './site'
 
   deploy:
     environment:
