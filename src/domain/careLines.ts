@@ -1,4 +1,10 @@
-import type { CareLine, TaskCategory, VisitReason, VisitStatus } from '../types/models';
+import type {
+  CareLine,
+  TaskCategory,
+  VisitReason,
+  VisitStatus,
+  VisitUrgency,
+} from '../types/models';
 
 export interface CareLineDefinition {
   id: CareLine;
@@ -181,4 +187,22 @@ export const VISIT_REASON_LABELS: Record<VisitReason, string> = {
   entrega_exame: 'Aviso SISREG / Exame',
   cadastro: 'Cadastro / Atualização',
   outro: 'Outro motivo',
+};
+
+export const URGENCY_STYLES: Record<
+  VisitUrgency,
+  { dot: string; text: string }
+> = {
+  overdue: {
+    dot: 'bg-[#B91C1C]',
+    text: 'text-[#B91C1C]',
+  },
+  due_soon: {
+    dot: 'bg-[#B45309]',
+    text: 'text-[#B45309]',
+  },
+  ok: {
+    dot: 'bg-[#15803D]',
+    text: 'text-[#15803D]',
+  },
 };

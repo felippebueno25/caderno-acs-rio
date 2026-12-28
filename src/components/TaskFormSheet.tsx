@@ -68,22 +68,25 @@ export function TaskFormSheet({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) return;
-    setSaving(true);
-    const saved = await saveTask(
-      {
-        category,
-        title,
-        householdId: householdId || undefined,
-        residentId: residentId || undefined,
-        priority,
-        dueDate: dueDate || undefined,
-        notes,
-      },
-      existing?.id,
-    );
-    setSaving(false);
-    onSaved?.(saved);
-    onClose();
+    try {
+      setSaving(true);
+      const saved = await saveTask(
+        {
+          category,
+          title,
+          householdId: householdId || undefined,
+          residentId: residentId || undefined,
+          priority,
+          dueDate: dueDate || undefined,
+          notes,
+        },
+        existing?.id,
+      );
+      onSaved?.(saved);
+      onClose();
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (

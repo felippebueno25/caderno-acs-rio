@@ -1,3 +1,10 @@
+import {
+  base64ToBytes,
+  bytesToBase64,
+  getSubtleCrypto,
+  toArrayBuffer,
+} from './encoding';
+
 export interface EncryptedBackupEnvelope {
   app: 'caderno-acs-rio';
   version: 1;
@@ -11,40 +18,6 @@ export interface EncryptedBackupEnvelope {
 }
 
 const DEFAULT_BACKUP_ITERATIONS = 210_000;
-const PIN_PBKDF2_ITERATIONS = 100_000;
-
-function getSubtleCrypto(): SubtleCrypto {
-  if (!globalThis.crypto?.subtle) {
-    throw new Error('Criptografia Web Crypto indisponível neste navegador.');
-  }
-  return globalThis.crypto.subtle;
-}
-
-function bytesToBase64(bytes: Uint8Array): string {
-  let binary = '';
-  const chunkSize = 0x8000;
-  for (let i = 0; i < bytes.length; i += chunkSize) {
-    const slice = bytes.subarray(i, i + chunkSize);
-    binary += String.fromCharCode(...slice);
-  }
-  return btoa(binary);
-}
-
-function base64ToBytes(base64: string): Uint8Array {
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes;
-}
-
-function toArrayBuffer(bytes: Uint8Array): ArrayBuffer {
-  return bytes.buffer.slice(
-    bytes.byteOffset,
-    bytes.byteOffset + bytes.byteLength,
-  ) as ArrayBuffer;
-}
 
 async function deriveAesKey(
   password: string,
@@ -162,63 +135,5 @@ export async function decryptBackup<T>(
     return JSON.parse(json) as T;
   } catch {
     throw new Error('Senha incorreta ou arquivo de backup adulterado.');
-  }
-}
-
-export async function createPinCredentials(
-  pin: string,
-): Promise<{ pinHash: string; pinSalt: string }> {
-  if (!/^\d{4,6}$/.test(pin)) {
-    throw new Error('O PIN deve conter de 4 a 6 números.');
-  }
-  const salt = globalThis.crypto.getRandomValues(new Uint8Array(16));
-  const pinHash = await derivePinHash(pin, salt);
-  return {
-    pinHash,
-    pinSalt: bytesToBase64(salt),
-  };
-}
-
-async function derivePinHash(pin: string, salt: Uint8Array): Promise<string> {
-  const subtle = getSubtleCrypto();
-  const keyMaterial = await subtle.importKey(
-    'raw',
-    toArrayBuffer(new TextEncoder().encode(pin)),
-    'PBKDF2',
-    false,
-    ['deriveBits'],
-  );
-  const bits = await subtle.deriveBits(
-    {
-      name: 'PBKDF2',
-      salt: toArrayBuffer(salt),
-      iterations: PIN_PBKDF2_ITERATIONS,
-      hash: 'SHA-256',
-    },
-    keyMaterial,
-    256,
-  );
-  return bytesToBase64(new Uint8Array(bits));
-}
-
-export async function verifyPin(
-  pin: string,
-  expectedHash?: string,
-  saltBase64?: string,
-): Promise<boolean> {
-  if (!expectedHash || !saltBase64 || !/^\d{4,6}$/.test(pin)) {
-    return false;
-  }
-  try {
-    const salt = base64ToBytes(saltBase64);
-    const actualHash = await derivePinHash(pin, salt);
-    if (actualHash.length !== expectedHash.length) return false;
-    let diff = 0;
-    for (let i = 0; i < actualHash.length; i++) {
-      diff |= actualHash.charCodeAt(i) ^ expectedHash.charCodeAt(i);
-    }
-    return diff === 0;
-  } catch {
-    return false;
   }
 }

@@ -1,8 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ArrowLeft,
   CalendarCheck,
-  Check,
   ClipboardPlus,
   Edit3,
   MapPin,
@@ -15,11 +14,10 @@ import {
   deleteHouseholdCascade,
   deleteResidentCascade,
   deleteVisit,
-  toggleTaskStatus,
 } from '../db/database';
 import {
   CARE_LINE_MAP,
-  TASK_CATEGORY_MAP,
+  URGENCY_STYLES,
   VISIT_REASON_LABELS,
   VISIT_STATUS_LABELS,
 } from '../domain/careLines';
@@ -40,6 +38,7 @@ import {
   formatPhonePtBr,
 } from '../utils/phone';
 import { ResidentFormSheet } from '../components/ResidentFormSheet';
+import { TaskItem } from '../components/TaskItem';
 
 interface HouseholdDetailPageProps {
   summary: HouseholdSummary;
@@ -77,21 +76,12 @@ export function HouseholdDetailPage({
   );
 
   const openTasks = householdTasks.filter((t) => t.status === 'pendente');
+  const residentById = useMemo(
+    () => new Map(residents.map((r) => [r.id, r])),
+    [residents],
+  );
 
-  const urgencyStyles = {
-    overdue: {
-      dot: 'bg-[#B91C1C]',
-      text: 'text-[#B91C1C]',
-    },
-    due_soon: {
-      dot: 'bg-[#B45309]',
-      text: 'text-[#B45309]',
-    },
-    ok: {
-      dot: 'bg-[#15803D]',
-      text: 'text-[#15803D]',
-    },
-  }[summary.urgency];
+  const urgencyStyles = URGENCY_STYLES[summary.urgency];
 
   const handleDeleteHousehold = async () => {
     await deleteHouseholdCascade(household.id);
@@ -342,43 +332,15 @@ export function HouseholdDetailPage({
           </div>
         ) : (
           <div className="divide-y divide-[#DCE2E6] border-y border-[#DCE2E6]">
-            {openTasks.map((task) => {
-              const cat = TASK_CATEGORY_MAP[task.category];
-              return (
-                <div key={task.id} className="flex items-start gap-3 py-3.5">
-                  <button
-                    type="button"
-                    onClick={() => toggleTaskStatus(task.id)}
-                    aria-label={`Concluir ${task.title}`}
-                    className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#94A3B8] text-[#475569] hover:border-[#15803D] hover:bg-[#F0FDF4] hover:text-[#15803D]"
-                  >
-                    <Check className="h-5 w-5" />
-                  </button>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[15px] font-semibold text-[#0F172A]">
-                      {task.title}
-                    </p>
-                    <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
-                      <span
-                        className={`rounded border px-1.5 py-0.5 text-[11px] font-medium ${cat.badgeClass}`}
-                      >
-                        {cat.shortLabel}
-                      </span>
-                      {task.dueDate && (
-                        <span className="tabular-nums text-[#475569]">
-                          Prazo {formatShortDatePtBr(task.dueDate)}
-                        </span>
-                      )}
-                    </div>
-                    {task.notes && (
-                      <p className="mt-1 text-xs text-[#475569]">
-                        {task.notes}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
+            {openTasks.map((task) => (
+              <TaskItem
+                key={task.id}
+                task={task}
+                resident={
+                  task.residentId ? residentById.get(task.residentId) : undefined
+                }
+              />
+            ))}
           </div>
         )}
       </section>

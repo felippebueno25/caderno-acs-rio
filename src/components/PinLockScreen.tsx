@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Delete, LockKeyhole } from 'lucide-react';
-import { verifyPin } from '../crypto/backupCrypto';
+import { verifyPin } from '../crypto/pinCrypto';
 import type { ProfileConfig } from '../types/models';
 
 interface PinLockScreenProps {
@@ -28,15 +28,21 @@ export function PinLockScreen({ profile, onUnlocked }: PinLockScreenProps) {
   const handleUnlock = async (e?: React.FormEvent) => {
     e?.preventDefault();
     if (pin.length < 4 || checking) return;
-    setChecking(true);
-    const ok = await verifyPin(pin, profile.pinHash, profile.pinSalt);
-    setChecking(false);
-    if (ok) {
+    try {
+      setChecking(true);
+      const ok = await verifyPin(pin, profile.pinHash, profile.pinSalt);
+      if (ok) {
+        setPin('');
+        onUnlocked();
+      } else {
+        setError('PIN incorreto. Confira os números e tente novamente.');
+        setPin('');
+      }
+    } catch {
+      setError('Erro ao verificar PIN neste navegador.');
       setPin('');
-      onUnlocked();
-    } else {
-      setError('PIN incorreto. Confira os números e tente novamente.');
-      setPin('');
+    } finally {
+      setChecking(false);
     }
   };
 

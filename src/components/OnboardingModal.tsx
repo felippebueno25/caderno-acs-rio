@@ -11,34 +11,40 @@ export function OnboardingModal() {
 
   const handleStartClean = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSaving(true);
-    await updateProfile({
-      unitName: unitName.trim(),
-      teamName: teamName.trim(),
-      microarea: microarea.trim(),
-      agentName: agentName.trim(),
-      onboardingCompleted: true,
-    });
-    setSaving(false);
-  };
-
-  const handleLoadDemo = async () => {
-    setSaving(true);
-    if (
-      unitName.trim() ||
-      teamName.trim() ||
-      microarea.trim() ||
-      agentName.trim()
-    ) {
+    try {
+      setSaving(true);
       await updateProfile({
         unitName: unitName.trim(),
         teamName: teamName.trim(),
         microarea: microarea.trim(),
         agentName: agentName.trim(),
+        onboardingCompleted: true,
       });
+    } finally {
+      setSaving(false);
     }
-    await loadDemoMicroarea();
-    setSaving(false);
+  };
+
+  const handleLoadDemo = async () => {
+    try {
+      setSaving(true);
+      if (
+        unitName.trim() ||
+        teamName.trim() ||
+        microarea.trim() ||
+        agentName.trim()
+      ) {
+        await updateProfile({
+          unitName: unitName.trim(),
+          teamName: teamName.trim(),
+          microarea: microarea.trim(),
+          agentName: agentName.trim(),
+        });
+      }
+      await loadDemoMicroarea();
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (

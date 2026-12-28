@@ -1,5 +1,6 @@
+import { useEffect } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from '../db/database';
+import { db, getOrCreateProfile } from '../db/database';
 import {
   buildHouseholdSummary,
   sortHouseholdSummariesByPriority,
@@ -18,8 +19,11 @@ export interface AcsLiveState {
   profile?: ProfileConfig;
   households: Household[];
   residents: Resident[];
+  residentById: Map<string, Resident>;
   visits: Visit[];
+  visitsByHousehold: Map<string, Visit[]>;
   tasks: Task[];
+  tasksByHousehold: Map<string, Task[]>;
   summaries: HouseholdSummary[];
   summaryById: Map<string, HouseholdSummary>;
   knownSectors: string[];
@@ -32,6 +36,10 @@ export interface AcsLiveState {
 }
 
 export function useAcsData(): AcsLiveState {
+  useEffect(() => {
+    void getOrCreateProfile();
+  }, []);
+
   const raw = useLiveQuery(async () => {
     const [profile, households, residents, visits, tasks] = await Promise.all([
       db.config.get('profile'),
@@ -49,8 +57,11 @@ export function useAcsData(): AcsLiveState {
       profile: undefined,
       households: [],
       residents: [],
+      residentById: new Map(),
       visits: [],
+      visitsByHousehold: new Map(),
       tasks: [],
+      tasksByHousehold: new Map(),
       summaries: [],
       summaryById: new Map(),
       knownSectors: [],
@@ -64,6 +75,8 @@ export function useAcsData(): AcsLiveState {
   }
 
   const activeHouseholds = raw.households.filter((h) => h.active);
+  const activeResidents = raw.residents.filter((r) => r.active);
+  const residentById = new Map(activeResidents.map((r) => [r.id, r]));
 
   const residentsByHousehold = new Map<string, Resident[]>();
   for (const r of raw.residents) {
@@ -79,13 +92,19 @@ export function useAcsData(): AcsLiveState {
     visitsByHousehold.set(v.householdId, list);
   }
 
+  const tasksByHousehold = new Map<string, Task[]>();
   const openTasksCountByHousehold = new Map<string, number>();
   for (const t of raw.tasks) {
-    if (t.status === 'pendente' && t.householdId) {
-      openTasksCountByHousehold.set(
-        t.householdId,
-        (openTasksCountByHousehold.get(t.householdId) ?? 0) + 1,
-      );
+    if (t.householdId) {
+      const list = tasksByHousehold.get(t.householdId) ?? [];
+      list.push(t);
+      tasksByHousehold.set(t.householdId, list);
+      if (t.status === 'pendente') {
+        openTasksCountByHousehold.set(
+          t.householdId,
+          (openTasksCountByHousehold.get(t.householdId) ?? 0) + 1,
+        );
+      }
     }
   }
 
@@ -140,9 +159,12 @@ export function useAcsData(): AcsLiveState {
     isLoading: false,
     profile: raw.profile,
     households: activeHouseholds,
-    residents: raw.residents.filter((r) => r.active),
+    residents: activeResidents,
+    residentById,
     visits: raw.visits,
+    visitsByHousehold,
     tasks: raw.tasks,
+    tasksByHousehold,
     summaries,
     summaryById,
     knownSectors,

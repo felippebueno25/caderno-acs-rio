@@ -1,15 +1,21 @@
-import { CARE_LINE_MAP } from '../domain/careLines';
+import { CARE_LINE_MAP, URGENCY_STYLES } from '../domain/careLines';
 import {
   formatShortDatePtBr,
   formatVisitStatusHeadline,
 } from '../domain/visitSchedule';
-import type { HouseholdSummary } from '../types/models';
+import type { HouseholdSummary, VisitStatus } from '../types/models';
 
 interface HouseholdCardProps {
   summary: HouseholdSummary;
   onOpenDetail: (householdId: string) => void;
   onQuickVisit: (summary: HouseholdSummary) => void;
 }
+
+const UNANSWERED_STATUS_LABELS: Partial<Record<VisitStatus, string>> = {
+  ausente: 'Casa fechada',
+  recusada: 'Recusada',
+  mudou_se: 'Mudou-se',
+};
 
 export function HouseholdCard({
   summary,
@@ -19,20 +25,10 @@ export function HouseholdCard({
   const { household, careLines, urgency, lastUnansweredVisit, openTasksCount } =
     summary;
 
-  const urgencyStyles = {
-    overdue: {
-      dot: 'bg-[#B91C1C]',
-      text: 'text-[#B91C1C]',
-    },
-    due_soon: {
-      dot: 'bg-[#B45309]',
-      text: 'text-[#B45309]',
-    },
-    ok: {
-      dot: 'bg-[#15803D]',
-      text: 'text-[#15803D]',
-    },
-  }[urgency];
+  const urgencyStyles = URGENCY_STYLES[urgency];
+  const unansweredLabel = lastUnansweredVisit
+    ? UNANSWERED_STATUS_LABELS[lastUnansweredVisit.status]
+    : undefined;
 
   return (
     <div className="flex items-center justify-between gap-3 py-3.5">
@@ -59,12 +55,9 @@ export function HouseholdCard({
             </span>
           )}
 
-          {lastUnansweredVisit && (
+          {lastUnansweredVisit && unansweredLabel && (
             <span className="font-medium text-[#B45309]">
-              {lastUnansweredVisit.status === 'ausente'
-                ? 'Casa fechada'
-                : 'Recusada'}{' '}
-              em {formatShortDatePtBr(lastUnansweredVisit.date)}
+              {unansweredLabel} em {formatShortDatePtBr(lastUnansweredVisit.date)}
             </span>
           )}
         </div>

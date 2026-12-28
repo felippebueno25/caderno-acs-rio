@@ -106,6 +106,7 @@ export async function restoreEncryptedBackup(
   const hasAnyDemo =
     payload.households.some((h) => h.isDemo) ||
     payload.residents.some((r) => r.isDemo) ||
+    payload.visits.some((v) => v.isDemo) ||
     payload.tasks.some((t) => t.isDemo);
 
   await database.transaction(

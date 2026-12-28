@@ -70,25 +70,28 @@ export function ResidentFormSheet({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
-    setSaving(true);
-    const saved = await saveResident(
-      {
-        householdId,
-        name,
-        nickname,
-        birthDate,
-        phone,
-        careLines,
-        vitacareId,
-        cns,
-        cpf,
-        notes,
-      },
-      existing?.id,
-    );
-    setSaving(false);
-    onSaved?.(saved);
-    onClose();
+    try {
+      setSaving(true);
+      const saved = await saveResident(
+        {
+          householdId,
+          name,
+          nickname,
+          birthDate,
+          phone,
+          careLines,
+          vitacareId,
+          cns,
+          cpf,
+          notes,
+        },
+        existing?.id,
+      );
+      onSaved?.(saved);
+      onClose();
+    } finally {
+      setSaving(false);
+    }
   };
 
   const highPriorityLines = CARE_LINES.filter((c) => c.highPriority);

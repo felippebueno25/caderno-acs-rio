@@ -19,3 +19,6 @@ npm-debug.log*
 *.local
 .DS_Store
 Thumbs.db
+
+# Graphify local output and machine-specific path cache
+graphify-out/

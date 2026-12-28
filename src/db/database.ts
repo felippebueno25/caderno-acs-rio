@@ -201,6 +201,7 @@ export async function recordVisit(
   database: AcsDatabase = db,
 ): Promise<Visit> {
   const now = new Date().toISOString();
+  const household = await database.households.get(input.householdId);
   const visit: Visit = {
     id: createId(),
     householdId: input.householdId,
@@ -208,7 +209,7 @@ export async function recordVisit(
     status: input.status,
     reason: input.reason,
     notes: input.notes?.trim() || undefined,
-    isDemo: false,
+    isDemo: Boolean(household?.isDemo),
     createdAt: now,
   };
   await database.visits.put(visit);

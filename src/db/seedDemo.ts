@@ -332,7 +332,7 @@ export async function loadDemoMicroarea(
     {
       id: 'demo-tsk-4',
       householdId: 'demo-hh-5',
-      residentId: 'demo-res-2',
+      residentId: 'demo-res-7',
       category: 'bolsa_familia',
       title: 'Lembrar pesagem do Bolsa Família na Clínica da Família',
       dueDate: daysAheadStr(5, referenceDate),

@@ -1,10 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  createPinCredentials,
-  decryptBackup,
-  encryptBackup,
-  verifyPin,
-} from '../backupCrypto';
+import { decryptBackup, encryptBackup } from '../backupCrypto';
 
 describe('backupCrypto (AES-GCM-256 + PBKDF2)', () => {
   it('encrypts and decrypts UTF-8 Portuguese data faithfully', async () => {
@@ -41,14 +36,5 @@ describe('backupCrypto (AES-GCM-256 + PBKDF2)', () => {
     await expect(decryptBackup(tampered, 'minhaSenha')).rejects.toThrow(
       /Senha incorreta ou arquivo de backup adulterado/i,
     );
-  });
-
-  it('hashes and verifies 4-6 digit PINs securely', async () => {
-    await expect(createPinCredentials('12a4')).rejects.toThrow();
-    await expect(createPinCredentials('123')).rejects.toThrow();
-
-    const { pinHash, pinSalt } = await createPinCredentials('2580');
-    expect(await verifyPin('2580', pinHash, pinSalt)).toBe(true);
-    expect(await verifyPin('2581', pinHash, pinSalt)).toBe(false);
   });
 });

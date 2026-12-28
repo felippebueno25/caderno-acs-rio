@@ -1,10 +1,8 @@
-import { Check, Plus } from 'lucide-react';
-import { toggleTaskStatus } from '../db/database';
+import { Plus } from 'lucide-react';
 import { loadDemoMicroarea } from '../db/seedDemo';
-import { TASK_CATEGORY_MAP } from '../domain/careLines';
-import { formatShortDatePtBr } from '../domain/visitSchedule';
 import type { HouseholdSummary, Task } from '../types/models';
 import { HouseholdCard } from '../components/HouseholdCard';
+import { TaskItem } from '../components/TaskItem';
 
 interface TodayPageProps {
   summaries: HouseholdSummary[];
@@ -175,62 +173,16 @@ export function TodayPage({
               </div>
             ) : (
               <div className="divide-y divide-[#DCE2E6] border-y border-[#DCE2E6]">
-                {topTasks.map((task) => {
-                  const cat = TASK_CATEGORY_MAP[task.category];
-                  const linked = task.householdId
-                    ? summaryById.get(task.householdId)
-                    : undefined;
-                  return (
-                    <div
-                      key={task.id}
-                      className="flex items-start gap-3 py-3.5"
-                    >
-                      <button
-                        type="button"
-                        onClick={() => toggleTaskStatus(task.id)}
-                        aria-label={`Concluir pendência: ${task.title}`}
-                        className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[#94A3B8] text-[#475569] hover:border-[#15803D] hover:bg-[#F0FDF4] hover:text-[#15803D]"
-                      >
-                        <Check className="h-5 w-5" />
-                      </button>
-
-                      <div className="min-w-0 flex-1">
-                        <p className="text-[15px] font-semibold text-[#0F172A]">
-                          {task.title}
-                        </p>
-
-                        <div className="mt-1 flex flex-wrap items-center gap-2 text-xs">
-                          <span
-                            className={`rounded border px-1.5 py-0.5 text-[11px] font-medium ${cat.badgeClass}`}
-                          >
-                            {cat.shortLabel}
-                          </span>
-                          {task.priority === 'alta' && (
-                            <span className="font-semibold text-[#B91C1C]">
-                              Urgente
-                            </span>
-                          )}
-                          {task.dueDate && (
-                            <span className="tabular-nums text-[#475569]">
-                              Prazo {formatShortDatePtBr(task.dueDate)}
-                            </span>
-                          )}
-                        </div>
-
-                        {linked && (
-                          <button
-                            type="button"
-                            onClick={() => onOpenHousehold(linked.household.id)}
-                            className="mt-1.5 text-left text-xs font-semibold text-[#0B5C6B] hover:underline"
-                          >
-                            {linked.household.familyName}, {linked.household.sector}{' '}
-                            {linked.household.addressNumber}
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
+                {topTasks.map((task) => (
+                  <TaskItem
+                    key={task.id}
+                    task={task}
+                    householdSummary={
+                      task.householdId ? summaryById.get(task.householdId) : undefined
+                    }
+                    onOpenHousehold={onOpenHousehold}
+                  />
+                ))}
               </div>
             )}
 

@@ -120,7 +120,9 @@ export function buildHouseholdSummary(
   const mostRecentVisit = sortedVisits[0];
   const lastUnansweredVisit =
     mostRecentVisit &&
-    (mostRecentVisit.status === 'ausente' || mostRecentVisit.status === 'recusada') &&
+    (mostRecentVisit.status === 'ausente' ||
+      mostRecentVisit.status === 'recusada' ||
+      mostRecentVisit.status === 'mudou_se') &&
     (!lastCompletedVisit ||
       toLocalDayStart(mostRecentVisit.date) >= toLocalDayStart(lastCompletedVisit.date)) &&
     mostRecentVisit.id !== lastCompletedVisit?.id

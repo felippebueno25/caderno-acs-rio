@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
-import { getOrCreateProfile } from './db/database';
+import { useState } from 'react';
 import { clearDemoMicroarea } from './db/seedDemo';
 import { useAcsData } from './hooks/useAcsData';
+import { usePwaInstallPrompt } from './hooks/usePwaInstallPrompt';
+import { useToast } from './hooks/useToast';
 import type { Household, HouseholdSummary, Task } from './types/models';
 import { HouseholdFormSheet } from './components/HouseholdFormSheet';
 import { Layout, type AppTab } from './components/Layout';
@@ -11,15 +12,15 @@ import { QuickVisitSheet } from './components/QuickVisitSheet';
 import { TaskFormSheet } from './components/TaskFormSheet';
 import { HouseholdDetailPage } from './pages/HouseholdDetailPage';
 import { MicroareaPage } from './pages/MicroareaPage';
-import {
-  SettingsPage,
-  type BeforeInstallPromptEvent,
-} from './pages/SettingsPage';
+import { SettingsPage } from './pages/SettingsPage';
 import { TasksPage } from './pages/TasksPage';
 import { TodayPage } from './pages/TodayPage';
 
 export function App() {
   const data = useAcsData();
+  const { toast, notify } = useToast();
+  const { canInstall, triggerInstall } = usePwaInstallPrompt();
+
   const [activeTab, setActiveTab] = useState<AppTab>('hoje');
   const [selectedHouseholdId, setSelectedHouseholdId] = useState<string | null>(
     null,
@@ -40,36 +41,6 @@ export function App() {
   const [taskDefaultHouseholdId, setTaskDefaultHouseholdId] = useState<
     string | undefined
   >(undefined);
-
-  // Toast feedback
-  const [toast, setToast] = useState<{
-    message: string;
-    tone: 'success' | 'error';
-  } | null>(null);
-
-  // PWA install prompt
-  const [installPrompt, setInstallPrompt] =
-    useState<BeforeInstallPromptEvent | null>(null);
-
-  useEffect(() => {
-    getOrCreateProfile();
-  }, []);
-
-  useEffect(() => {
-    const handler = (e: Event) => {
-      e.preventDefault();
-      setInstallPrompt(e as BeforeInstallPromptEvent);
-    };
-    window.addEventListener('beforeinstallprompt', handler);
-    return () => window.removeEventListener('beforeinstallprompt', handler);
-  }, []);
-
-  const notify = (message: string, tone: 'success' | 'error' = 'success') => {
-    setToast({ message, tone });
-    window.setTimeout(() => {
-      setToast((current) => (current?.message === message ? null : current));
-    }, 3500);
-  };
 
   if (data.isLoading) {
     return (
@@ -149,12 +120,12 @@ export function App() {
         {selectedSummary ? (
           <HouseholdDetailPage
             summary={selectedSummary}
-            householdVisits={data.visits.filter(
-              (v) => v.householdId === selectedSummary.household.id,
-            )}
-            householdTasks={data.tasks.filter(
-              (t) => t.householdId === selectedSummary.household.id,
-            )}
+            householdVisits={
+              data.visitsByHousehold.get(selectedSummary.household.id) ?? []
+            }
+            householdTasks={
+              data.tasksByHousehold.get(selectedSummary.household.id) ?? []
+            }
             onBack={() => setSelectedHouseholdId(null)}
             onQuickVisit={(s) => setQuickVisitTarget(s)}
             onEditHousehold={() => {
@@ -192,7 +163,7 @@ export function App() {
             pendingTasks={data.pendingTasks}
             completedTasks={data.completedTasks}
             summaryById={data.summaryById}
-            residents={data.residents}
+            residentById={data.residentById}
             onNewTask={() => handleOpenNewTask()}
             onEditTask={(task) => {
               setEditingTask(task);
@@ -204,12 +175,8 @@ export function App() {
         ) : (
           <SettingsPage
             profile={profile}
-            installPrompt={installPrompt}
-            onTriggerInstall={async () => {
-              if (!installPrompt) return;
-              await installPrompt.prompt();
-              setInstallPrompt(null);
-            }}
+            canInstall={canInstall}
+            onTriggerInstall={triggerInstall}
             onNotify={notify}
           />
         )}

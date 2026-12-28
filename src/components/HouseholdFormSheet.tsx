@@ -57,27 +57,30 @@ export function HouseholdFormSheet({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!sector.trim() || !familyName.trim()) return;
-    setSaving(true);
-    const parsedInterval = customInterval.trim()
-      ? Number(customInterval)
-      : undefined;
+    try {
+      setSaving(true);
+      const parsedInterval = customInterval.trim()
+        ? Number(customInterval)
+        : undefined;
 
-    const saved = await saveHousehold(
-      {
-        sector,
-        addressNumber: addressNumber.trim() || 'S/N',
-        familyName,
-        referencePoint,
-        phone,
-        customIntervalDays:
-          parsedInterval && parsedInterval >= 1 ? parsedInterval : undefined,
-        notes,
-      },
-      existing?.id,
-    );
-    setSaving(false);
-    onSaved?.(saved);
-    onClose();
+      const saved = await saveHousehold(
+        {
+          sector,
+          addressNumber: addressNumber.trim() || 'S/N',
+          familyName,
+          referencePoint,
+          phone,
+          customIntervalDays:
+            parsedInterval && parsedInterval >= 1 ? parsedInterval : undefined,
+          notes,
+        },
+        existing?.id,
+      );
+      onSaved?.(saved);
+      onClose();
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (

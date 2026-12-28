@@ -101,6 +101,33 @@ describe('visitSchedule domain rules (SMS-Rio)', () => {
     expect(summary.lastUnansweredVisit?.id).toBe('v-closed');
   });
 
+  it('tracks mudou_se as lastUnansweredVisit without resetting visit interval', () => {
+    const hh = makeHousehold();
+    const res = makeResident({ careLines: ['hipertensao'] }); // 30d interval
+    const completed40DaysAgo = makeVisit({
+      id: 'v-old',
+      date: '2026-11-12',
+      status: 'realizada',
+    });
+    const movedYesterday = makeVisit({
+      id: 'v-moved',
+      date: '2026-12-21',
+      status: 'mudou_se',
+    });
+
+    const summary = buildHouseholdSummary(
+      hh,
+      [res],
+      [completed40DaysAgo, movedYesterday],
+      0,
+      refDate,
+    );
+
+    expect(summary.urgency).toBe('overdue');
+    expect(summary.lastUnansweredVisit?.id).toBe('v-moved');
+    expect(summary.lastUnansweredVisit?.status).toBe('mudou_se');
+  });
+
   it('classifies due_soon when 5 or fewer days remain, and ok otherwise', () => {
     const hh = makeHousehold();
     const res = makeResident({ careLines: ['acamado'] }); // 15d

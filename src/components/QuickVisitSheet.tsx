@@ -73,17 +73,20 @@ export function QuickVisitSheet({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSaving(true);
-    await recordVisit({
-      householdId: summary.household.id,
-      date,
-      status,
-      reason,
-      notes,
-    });
-    setSaving(false);
-    onSaved?.();
-    onClose();
+    try {
+      setSaving(true);
+      await recordVisit({
+        householdId: summary.household.id,
+        date,
+        status,
+        reason,
+        notes,
+      });
+      onSaved?.();
+      onClose();
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (

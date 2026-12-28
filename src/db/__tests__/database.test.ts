@@ -12,6 +12,7 @@ import {
   saveResident,
   saveTask,
   toggleTaskStatus,
+  updateProfile,
 } from '../database';
 import { clearDemoMicroarea, loadDemoMicroarea } from '../seedDemo';
 
@@ -93,25 +94,65 @@ describe('AcsDatabase, Demo Seed & Encrypted Backup Restore', () => {
     );
     expect(await testDb.households.count()).toBe(7);
 
+    await recordVisit(
+      {
+        householdId: 'demo-hh-1',
+        date: '2026-12-22',
+        status: 'realizada',
+        reason: 'prioridade',
+      },
+      testDb,
+    );
+
     await clearDemoMicroarea(testDb);
     const remaining = await testDb.households.toArray();
     expect(remaining).toHaveLength(1);
     expect(remaining[0].id).toBe(realHousehold.id);
+    expect(await testDb.visits.count()).toBe(0);
   });
 
-  it('exports and atomically restores an encrypted backup across databases', async () => {
+  it('maintains referential integrity across demo tasks and residents', async () => {
+    const testDb = createTestDb();
+    await loadDemoMicroarea(testDb);
+
+    const residents = await testDb.residents.toArray();
+    const residentById = new Map(residents.map((r) => [r.id, r]));
+    const tasks = await testDb.tasks.toArray();
+
+    for (const task of tasks) {
+      if (task.residentId) {
+        const linkedResident = residentById.get(task.residentId);
+        expect(linkedResident).toBeDefined();
+        expect(linkedResident?.householdId).toBe(task.householdId);
+      }
+    }
+  });
+
+  it('exports and atomically restores an encrypted backup across databases without leaking PIN credentials', async () => {
     const sourceDb = createTestDb();
     await loadDemoMicroarea(sourceDb);
+    await updateProfile(
+      {
+        pinEnabled: true,
+        pinHash: 'secret-hash',
+        pinSalt: 'secret-salt',
+      },
+      sourceDb,
+    );
 
     const { envelope } = await createEncryptedBackup('rio2026', 5_000, sourceDb);
     const rawJson = JSON.stringify(envelope);
 
     const targetDb = createTestDb();
     const counts = await restoreEncryptedBackup(rawJson, 'rio2026', targetDb);
+    const restoredProfile = await targetDb.config.get('profile');
 
     expect(counts.households).toBe(6);
     expect(counts.residents).toBe(8);
     expect(await targetDb.households.count()).toBe(6);
     expect(await targetDb.residents.count()).toBe(8);
+    expect(restoredProfile?.pinEnabled).toBe(false);
+    expect(restoredProfile?.pinHash).toBeUndefined();
+    expect(restoredProfile?.isDemoLoaded).toBe(true);
   });
 });
